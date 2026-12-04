@@ -2,58 +2,43 @@
 
 [![GitHub issues](https://img.shields.io/github/issues/Rabbit-Company/Passky-Main-Website?color=blue&style=for-the-badge)](https://github.com/Rabbit-Company/Passky-Main-Website/issues)
 [![GitHub stars](https://img.shields.io/github/stars/Rabbit-Company/Passky-Main-Website?style=for-the-badge)](https://github.com/Rabbit-Company/Passky-Main-Website/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/Rabbit-Company/Passky-Main-Website?style=for-the-badge)](https://github.com/Rabbit-Company/Passky-Main-Website/network)
 [![GitHub license](https://img.shields.io/github/license/Rabbit-Company/Passky-Main-Website?color=blue&style=for-the-badge)](https://github.com/Rabbit-Company/Passky-Main-Website/blob/main/LICENSE)
 
-### [Download from Official Website](https://passky.org/download)
+This is the source of [passky.org](https://passky.org), the website of Passky, a simple, modern, open source and secure password manager.
 
-## Passky Clients
+### [Download Passky](https://passky.org/download)
 
-   * [Website](https://github.com/Rabbit-Company/Passky-Website#installation)
-   * [Browser Extension](https://github.com/Rabbit-Company/Passky-Browser-Extension#installation)
-   * [Desktop Application](https://github.com/Rabbit-Company/Passky-Desktop#installation)
-   * [Android Application](https://github.com/Rabbit-Company/Passky-Android#installation)
+## Passky
 
-## What is Passky?
+- [Passky Client](https://github.com/Rabbit-Company/Passky-Client): the apps for Windows, macOS, Linux and Android, the browser extensions for Chrome and Firefox, and the web vault at [vault.passky.org](https://vault.passky.org)
+- [Passky Server](https://github.com/Rabbit-Company/Passky-Server): the server that stores the encrypted vaults, for the official servers or your own
 
-Passky is a simple, modern, lightweight, open source and secure password manager.
+The [Passky Server README](https://github.com/Rabbit-Company/Passky-Server#how-it-works) explains how Passky protects your data and how it compares to other password managers.
 
-[![Passky - Password manager](https://img.youtube.com/vi/yrk6cHkgVA8/0.jpg)](https://www.youtube.com/watch?v=yrk6cHkgVA8 "Click to watch!")
+## Pages
 
-## How Much Does it Cost?
+| Page                                            | Content                                                                  |
+| ----------------------------------------------- | ------------------------------------------------------------------------ |
+| [Home](https://passky.org)                      | Features of Passky                                                       |
+| [Download](https://passky.org/download)         | Apps, browser extensions and the web vault                               |
+| [Pricing](https://passky.org/pricing)           | Free and premium plans                                                   |
+| [Servers](https://passky.org/servers)           | Status and statistics of the official servers                            |
+| [Configurator](https://passky.org/configurator) | Writes the .env file for a self-hosted Passky Server, all in the browser |
+| [Contact](https://passky.org/contact)           | FAQ and ways to reach us                                                 |
 
-Passky is a free, open-source password manager that simplifies your digital life. Both the free and premium plans include advanced security features such as two-factor authentication to ensure the safety and security of your sensitive data.
+## Development
 
-While the free plan allows you to store up to 100 passwords, the premium plan offers additional benefits such as the ability to store an unlimited number of passwords. [Upgrade to the premium plan](https://passky.org/pricing) to gain access to all of Passky's features and take your password security to the next level.
+The site is plain HTML in `website`, styled with Tailwind CSS. After changing classes, rebuild the stylesheet:
 
-At Passky, we take your security seriously, and we don't compromise on safety when it comes to password management. [Sign up now](https://vault.passky.org/register) and experience the peace of mind that comes with using Passky.
+```bash
+bun install
+bun run build   # writes website/css/tailwind.min.css
+```
 
-## How it Works?
+Open the pages straight from `website`, or serve the folder with any static server, for example `bunx serve website`.
 
-Passky uses a combination of advanced encryption methods to ensure the security of your data.
+The screenshots in `website/images/app` come from [Passky Client](https://github.com/Rabbit-Company/Passky-Client): `bun run screenshots` there makes new ones.
 
-Passky is based on a **zero trust architecture** and uses advanced encryption methods such as **XChaCha20** and **Argon2id** to ensure the security of your sensitive data.
+## License
 
-For sensitive data encryption, Passky uses **XChaCha20**, a state-of-the-art encryption algorithm that provides a **high level of security and performance**. This encryption method is designed to be **resistant to known-plaintext attacks and other forms of cryptanalysis**.
-
-For master password hashing, Passky uses **Argon2id**, a password-hashing algorithm that has been recognized as the winner of multiple password-hashing competitions, such as the **[Password Hashing Competition (PHC)](https://www.password-hashing.net)** held by the community. It is designed to be **resistant to brute-force attacks**. This algorithm uses a combination of memory-hard and data-dependent techniques to make it difficult for attackers to guess your master password.
-
-When you save your account information to Passky, **all sensitive data is fully encrypted** using **XChaCha20**. The encrypted data is then stored on Passky's servers.
-
-When you try to access your account, Passky will prompt you to input your master password. The master password is then hashed using **Argon2id** algorithm to ensure its security. The hashed master password is then used to decrypt the sensitive data, allowing you to access your account.
-
-In summary, **Passky uses advanced encryption methods such as XChaCha20 and Argon2id** to ensure the security of your sensitive data and master password, making it difficult for anyone to access your information without your permission.
-
-## How Does Passky Compare to the Competition?
-
-Feature | Passky | Bitwarden | NordPass | Dashlane | 1Password | LastPass
---- | :---: | :---: | :---: | :---: | :---: | :---: |
-Premium Price | $${\color{orange}\$2/month}$$ | $${\color{green}\$0.83/month}$$ | $${\color{orange}1.99€/month}$$ | $${\color{orange}2€/month}$$ | $${\color{red}\$2.99/month}$$ | $${\color{red}2.90€/month}$$ |
-Number of Passwords | $${\color{green}Unlimited}$$ | $${\color{green}Unlimited}$$ | $${\color{green}Unlimited}$$ | $${\color{green}Unlimited}$$ | $${\color{green}Unlimited}$$ | $${\color{green}Unlimited}$$
-Two-factor Authentication | $${\color{green}Yes}$$ | $${\color{green}Yes}$$ | $${\color{green}Yes}$$ | $${\color{green}Yes}$$ | $${\color{green}Yes}$$ | $${\color{green}Yes}$$
-Zero-knowledge architecture | $${\color{green}Yes}$$ | $${\color{green}Yes}$$ | $${\color{green}Yes}$$ | $${\color{green}Yes}$$ | $${\color{green}Yes}$$ | $${\color{green}Yes}$$
-Encryption | $${\color{green}XChaCha20/Argon2id}$$ | $${\color{orange}AES-256/PBKDF2}$$ | $${\color{green}XChaCha20/Argon2id}$$ | $${\color{orange}AES-256/PBKDF2}$$ | $${\color{orange}AES-256/PBKDF2}$$ | $${\color{orange}AES-256/PBKDF2}$$
-Open-Source | $${\color{green}Yes}$$ | $${\color{green}Yes}$$ | $${\color{red}No}$$ | $${\color{red}No}$$ | $${\color{red}No}$$ | $${\color{red}No}$$
-Customization | $${\color{green}Yes}$$ | $${\color{red}No}$$ | $${\color{red}No}$$ | $${\color{red}No}$$ | $${\color{red}No}$$ | $${\color{red}No}$$
-
-> Comparison data accurate as of January 25th, 2023
+The website is licensed under the [GNU General Public License v3.0](https://github.com/Rabbit-Company/Passky-Main-Website/blob/main/LICENSE).

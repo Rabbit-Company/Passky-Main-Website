@@ -4,7 +4,10 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Passky</title>
-		<meta name="description" content="Passky is a simple, modern, lightweight, open-source and secure password manager." />
+		<meta
+			name="description"
+			content="Passky keeps your passwords, passkeys and keys in one vault that is encrypted on your device. Simple, open source and free."
+		/>
 		<meta name="keywords" content="Passky, passky, Password manager, password manager, open source" />
 		<meta name="author" content="Rabbit Company" />
 		<link rel="shortcut icon" type="image/png" href="images/logo.png" />
@@ -107,20 +110,18 @@
 
 		<main>
 			<section id="product">
-				<div class="pt-10 bg-gray-800 sm:pt-16 lg:pt-8 lg:pb-14 lg:overflow-hidden">
+				<div class="pt-10 pb-16 bg-gray-800 sm:pt-16 lg:pt-8 lg:pb-14 lg:overflow-hidden">
 					<div class="mx-auto max-w-7xl lg:px-8">
-						<div class="lg:grid lg:grid-cols-2 lg:gap-8">
-							<div class="mx-auto max-w-md px-4 sm:max-w-2xl sm:px-6 sm:text-center lg:px-0 lg:text-left lg:flex lg:items-center">
+						<div class="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-center">
+							<div class="mx-auto max-w-md px-4 sm:max-w-2xl sm:px-6 sm:text-center lg:px-0 lg:text-left">
 								<div class="lg:py-24">
 									<a
 										target="_blank"
-										href="https://github.com/Rabbit-Company"
+										href="https://github.com/Rabbit-Company/Passky-Client"
 										class="inline-flex items-center text-white bg-black rounded-full p-1 pr-2 sm:text-base lg:text-sm xl:text-base hover:text-gray-200"
 									>
-										<span class="px-3 py-0.5 text-white text-xs font-semibold leading-5 uppercase tracking-wide bg-indigo-500 rounded-full"
-											>We're open source</span
-										>
-										<span class="ml-4 text-sm">Visit our Github page</span>
+										<span class="px-3 py-0.5 text-white text-xs font-semibold leading-5 uppercase tracking-wide bg-indigo-500 rounded-full">Passky 10</span>
+										<span class="ml-4 text-sm">Rebuilt from the ground up</span>
 										<svg class="ml-2 w-5 h-5 text-gray-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
 											<path
 												fill-rule="evenodd"
@@ -134,18 +135,25 @@
 										<span class="block text-indigo-400">password manager</span>
 									</h1>
 									<p class="mt-3 text-base text-gray-300 sm:mt-5 sm:text-xl lg:text-lg xl:text-xl">
-										Passky is a simple, modern, lightweight, open-source and secure password manager.
+										Passky keeps your passwords, passkeys and keys in one vault that is encrypted on your device. Simple, open source and free.
 									</p>
+									<div class="mt-8 flex flex-wrap gap-4 sm:justify-center lg:justify-start">
+										<a
+											href="download.html"
+											class="inline-flex px-5 py-3 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
+											>Download</a
+										>
+										<a
+											href="https://vault.passky.org"
+											target="_blank"
+											class="inline-flex px-5 py-3 border border-gray-600 text-base font-medium rounded-md text-gray-200 hover:bg-gray-700"
+											>Open the web vault</a
+										>
+									</div>
 								</div>
 							</div>
-							<div class="mt-12 -mb-16 sm:-mb-48 lg:m-0 lg:relative">
-								<div class="mx-auto max-w-md px-4 sm:max-w-2xl sm:px-6 lg:max-w-none lg:px-0">
-									<img
-										class="rounded-lg w-full lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-auto lg:max-w-none"
-										src="images/passky-design.png"
-										alt="Passky Design"
-									/>
-								</div>
+							<div class="mt-12 px-4 max-w-md mx-auto sm:max-w-2xl sm:px-6 lg:mt-0 lg:max-w-none lg:px-0">
+								<img class="w-full rounded-xl shadow-2xl ring-1 ring-white/10" src="images/app/vault.webp" alt="The Passky vault" width="1600" height="1000" />
 							</div>
 						</div>
 					</div>
@@ -153,270 +161,401 @@
 			</section>
 			<section id="features">
 				<div class="relative bg-gray-900 pt-16 pb-32 overflow-hidden">
-					<!--
-				<div class="mx-auto text-center max-w-3xl">
-					<p class="text-5xl text-center tracking-tight font-extrabold text-white my-6 sm:text-6xl xl:text-6xl">Introduction Video</p>
-					<iframe class="w-full aspect-video mb-16" src="https://www.youtube-nocookie.com/embed/yrk6cHkgVA8" title="Passky" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-				</div>
-				-->
 					<p class="text-5xl text-center tracking-tight font-extrabold text-white my-12 sm:text-6xl xl:text-6xl">Features</p>
-					<div class="relative">
-						<div class="lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:grid-flow-col-dense lg:gap-24">
-							<div class="px-4 max-w-xl mx-auto sm:px-6 lg:py-16 lg:max-w-none lg:mx-0 lg:px-0">
-								<div>
-									<div>
-										<span class="h-12 w-12 rounded-md flex items-center justify-center bg-indigo-600">
-											<svg
-												class="h-6 w-6 text-white"
-												xmlns="http://www.w3.org/2000/svg"
-												fill="none"
-												viewBox="0 0 24 24"
-												stroke="currentColor"
-												stroke-width="1.5"
-												stroke-linecap="round"
-												stroke-linejoin="round"
-												aria-hidden="true"
-											>
-												<path stroke="none" d="M0 0h24v24H0z" fill="none" />
-												<circle cx="12" cy="12" r="9" />
-												<line x1="9" y1="10" x2="9.01" y2="10" />
-												<line x1="15" y1="10" x2="15.01" y2="10" />
-												<path d="M9.5 15a3.5 3.5 0 0 0 5 0" />
-												<path d="M12 3a2 2 0 0 0 0 4" />
-											</svg>
-										</span>
-									</div>
-									<div class="mt-6">
-										<h2 class="text-3xl font-extrabold tracking-tight text-white">Ease of use</h2>
-										<p class="mt-4 text-lg text-gray-500">
-											Our main goal for Passky is to be the easiest password manager to use. On Passky's main page you can see all your saved passwords, can
-											search for specific ones, edit them and copy information with just one click.
-										</p>
-										<div class="mt-6">
-											<a
-												href="download.html"
-												class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
-												>Get started</a
-											>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="mt-12 sm:mt-16 lg:mt-0">
-								<div class="p-4 max-w-xl mx-auto lg:px-0 lg:m-0 lg:relative lg:h-full">
-									<video class="w-full rounded-xl ring-opacity-5 lg:absolute lg:left-0 lg:h-full lg:w-auto lg:max-w-none" autoplay loop muted>
-										<source src="https://cdn.passky.org/videos/passky-addPassword.mp4" type="video/mp4" />
-										Your browser does not support the video tag.
-									</video>
+					<div class="lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-24 lg:items-center">
+						<div class="px-4 max-w-xl mx-auto sm:px-6 lg:max-w-none lg:mx-0 lg:px-0">
+							<span class="h-12 w-12 rounded-md flex items-center justify-center bg-indigo-600"
+								><svg
+									class="h-6 w-6 text-white"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+									<rect x="5" y="11" width="14" height="10" rx="2" />
+									<circle cx="12" cy="16" r="1" />
+									<path d="M8 11v-4a4 4 0 0 1 8 0v4" /></svg
+							></span>
+							<div class="mt-6">
+								<h2 class="text-3xl font-extrabold tracking-tight text-white">One vault for everything</h2>
+								<p class="mt-4 text-lg text-gray-400">
+									Logins, passkeys, SSH keys, PGP keys, secure notes and payment cards live together in one vault that is encrypted on your device. Two factor
+									codes sit right next to the passwords they belong to, and the vault opens on Windows, macOS, Linux, Android and in any browser.
+								</p>
+								<div class="mt-6">
+									<a
+										href="download.html"
+										class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
+										>Get started</a
+									>
 								</div>
 							</div>
 						</div>
+						<div class="mt-12 px-4 max-w-xl mx-auto sm:px-6 lg:mt-0 lg:max-w-none lg:mx-0 lg:px-0">
+							<img
+								class="w-full rounded-xl shadow-2xl ring-1 ring-white/10"
+								src="images/app/vault-light.webp"
+								alt="The Passky vault in light mode with logins, a passkey, an SSH key, a secure note and a payment card"
+								loading="lazy"
+							/>
+						</div>
 					</div>
-					<div class="mt-24">
-						<div class="lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:grid-flow-col-dense lg:gap-24">
-							<div class="px-4 max-w-xl mx-auto sm:px-6 lg:py-32 lg:max-w-none lg:mx-0 lg:px-0 lg:col-start-2">
-								<div>
-									<div>
-										<span class="h-12 w-12 rounded-md flex items-center justify-center bg-indigo-600">
-											<svg
-												class="h-6 w-6 text-white"
-												xmlns="http://www.w3.org/2000/svg"
-												fill="none"
-												viewBox="0 0 24 24"
-												stroke="currentColor"
-												stroke-width="1.5"
-												stroke-linecap="round"
-												stroke-linejoin="round"
-												aria-hidden="true"
-											>
-												<path stroke="none" d="M0 0h24v24H0z" fill="none" />
-												<path d="M7 16h-4l3.47 -4.66a2 2 0 1 0 -3.47 -1.54" />
-												<path d="M10 16v-8h4" />
-												<line x1="10" y1="12" x2="13" y2="12" />
-												<path d="M17 16v-6a2 2 0 0 1 4 0v6" />
-												<line x1="17" y1="13" x2="21" y2="13" />
-											</svg>
-										</span>
-									</div>
-									<div class="mt-6">
-										<h2 class="text-3xl font-extrabold tracking-tight text-white">Software & Hardware 2FA</h2>
-										<p class="mt-4 text-lg text-gray-500">
-											Unlike some other password managers, we do care about security, that's why users can use both, Software and Hardware two-factor
-											authentication for completely free.
-										</p>
-										<div class="mt-6">
-											<a
-												href="download.html"
-												class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
-												>Get started</a
-											>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="mt-12 sm:mt-16 lg:mt-0 lg:col-start-1">
-								<div class="p-4 max-w-xl mx-auto lg:px-0 lg:m-0 lg:relative lg:h-full">
-									<video class="w-full rounded-xl ring-opacity-5 lg:absolute lg:left-0 lg:h-full lg:w-auto lg:max-w-none" autoplay loop muted>
-										<source src="https://cdn.passky.org/videos/passky-hardware2fa.mp4" type="video/mp4" />
-										Your browser does not support the video tag.
-									</video>
+					<div class="mt-24 lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-24 lg:items-center">
+						<div class="px-4 max-w-xl mx-auto sm:px-6 lg:max-w-none lg:mx-0 lg:px-0 lg:col-start-2">
+							<span class="h-12 w-12 rounded-md flex items-center justify-center bg-indigo-600"
+								><svg
+									class="h-6 w-6 text-white"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+									<path d="M18.9 7a8 8 0 0 1 1.1 5v1a6 6 0 0 0 .8 3" />
+									<path d="M8 11a4 4 0 0 1 8 0v1a10.05 10.05 0 0 0 2 6" />
+									<path d="M12 11v2a14 14 0 0 0 2.5 8" />
+									<path d="M8 15a18 18 0 0 0 1.8 6" />
+									<path d="M4.9 19a22 22 0 0 1 -.9 -7v-1a8 8 0 0 1 12 -6.95" /></svg
+							></span>
+							<div class="mt-6">
+								<h2 class="text-3xl font-extrabold tracking-tight text-white">Autofill and passkeys</h2>
+								<p class="mt-4 text-lg text-gray-400">
+									The browser extension fills logins, two factor codes and payment cards on any website, and creates and uses passkeys in Chrome and Firefox. On
+									Android, Passky fills logins and passkeys in your apps and browsers. Unlock with your fingerprint, Windows Hello or Touch ID.
+								</p>
+								<div class="mt-6">
+									<a
+										href="download.html"
+										class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
+										>Get started</a
+									>
 								</div>
 							</div>
 						</div>
+						<div class="mt-12 px-4 max-w-xl mx-auto sm:px-6 lg:mt-0 lg:max-w-none lg:mx-0 lg:px-0 lg:col-start-1 lg:row-start-1">
+							<img
+								class="mx-auto w-64 sm:w-72 rounded-xl shadow-2xl ring-1 ring-white/10"
+								src="images/app/popup.webp"
+								alt="The Passky browser extension with a list of logins"
+								loading="lazy"
+							/>
+						</div>
 					</div>
-					<div class="relative mt-24">
-						<div class="lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:grid-flow-col-dense lg:gap-24">
-							<div class="px-4 max-w-xl mx-auto sm:px-6 lg:py-16 lg:max-w-none lg:mx-0 lg:px-0">
-								<div>
-									<div>
-										<span class="h-12 w-12 rounded-md flex items-center justify-center bg-indigo-600">
-											<svg
-												class="h-6 w-6 text-white"
-												xmlns="http://www.w3.org/2000/svg"
-												fill="none"
-												viewBox="0 0 24 24"
-												stroke="currentColor"
-												stroke-width="1.5"
-												stroke-linecap="round"
-												stroke-linejoin="round"
-												aria-hidden="true"
-											>
-												<path stroke="none" d="M0 0h24v24H0z" fill="none" />
-												<path d="M14 3v4a1 1 0 0 0 1 1h4" />
-												<path d="M5 13v-8a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5.5m-9.5 -2h7m-3 -3l3 3l-3 3" />
-											</svg>
-										</span>
-									</div>
-									<div class="mt-6">
-										<h2 class="text-3xl font-extrabold tracking-tight text-white">Import & Export</h2>
-										<p class="mt-4 text-lg text-gray-500">
-											Passky allows you to import passwords from all other major password managers in just a couple of seconds. Not only that, but Passky can
-											also export your passwords to different password managers, so you can switch from Passky to any other password manager without any
-											problems.
-										</p>
-										<div class="mt-6">
-											<a
-												href="download.html"
-												class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
-												>Get started</a
-											>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="mt-12 sm:mt-16 lg:mt-0">
-								<div class="p-4 max-w-xl mx-auto lg:px-0 lg:m-0 lg:relative lg:h-full">
-									<video class="w-full rounded-xl ring-opacity-5 lg:absolute lg:left-0 lg:h-full lg:w-auto lg:max-w-none" autoplay loop muted>
-										<source src="https://cdn.passky.org/videos/passky-import.mp4" type="video/mp4" />
-										Your browser does not support the video tag.
-									</video>
+					<div class="mt-24 lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-24 lg:items-center">
+						<div class="px-4 max-w-xl mx-auto sm:px-6 lg:max-w-none lg:mx-0 lg:px-0">
+							<span class="h-12 w-12 rounded-md flex items-center justify-center bg-indigo-600"
+								><svg
+									class="h-6 w-6 text-white"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+									<circle cx="9" cy="7" r="4" />
+									<path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+									<path d="M16 3.13a4 4 0 0 1 0 7.75" />
+									<path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></svg
+							></span>
+							<div class="mt-6">
+								<h2 class="text-3xl font-extrabold tracking-tight text-white">Verified sharing</h2>
+								<p class="mt-4 text-lg text-gray-400">
+									Share folders with family and colleagues once you have verified them by a contact code or QR code. Shared folders are protected with
+									post-quantum encryption, and roles decide who can only view and who can edit.
+								</p>
+								<div class="mt-6">
+									<a
+										href="download.html"
+										class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
+										>Get started</a
+									>
 								</div>
 							</div>
 						</div>
+						<div class="mt-12 px-4 max-w-xl mx-auto sm:px-6 lg:mt-0 lg:max-w-none lg:mx-0 lg:px-0">
+							<img
+								class="w-full rounded-xl shadow-2xl ring-1 ring-white/10"
+								src="images/app/sharing.webp"
+								alt="A shared folder with three members and their roles"
+								loading="lazy"
+							/>
+						</div>
 					</div>
-					<div class="mt-24">
-						<div class="lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:grid-flow-col-dense lg:gap-24">
-							<div class="px-4 max-w-xl mx-auto sm:px-6 lg:py-32 lg:max-w-none lg:mx-0 lg:px-0 lg:col-start-2">
-								<div>
-									<div>
-										<span class="h-12 w-12 rounded-md flex items-center justify-center bg-indigo-600">
-											<svg
-												class="h-6 w-6 text-white"
-												xmlns="http://www.w3.org/2000/svg"
-												fill="none"
-												viewBox="0 0 24 24"
-												stroke="currentColor"
-												stroke-width="1.5"
-												stroke-linecap="round"
-												stroke-linejoin="round"
-												aria-hidden="true"
-											>
-												<path stroke="none" d="M0 0h24v24H0z" fill="none" />
-												<circle cx="12" cy="12" r="9" />
-												<line x1="3.6" y1="9" x2="20.4" y2="9" />
-												<line x1="3.6" y1="15" x2="20.4" y2="15" />
-												<path d="M11.5 3a17 17 0 0 0 0 18" />
-												<path d="M12.5 3a17 17 0 0 1 0 18" />
-											</svg>
-										</span>
-									</div>
-									<div class="mt-6">
-										<h2 class="text-3xl font-extrabold tracking-tight text-white">Multiple languages</h2>
-										<p class="mt-4 text-lg text-gray-500">
-											With help from our users, Passky now supports 25 languages! If your language is missing and you want to contribute to this project, you
-											can easily translate it on <a target="_blank" href="https://crowdin.com/project/passky" class="text-blue-400">Crowdin</a>.
-										</p>
-										<div class="mt-6">
-											<a
-												href="download.html"
-												class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
-												>Get started</a
-											>
-										</div>
-									</div>
-								</div>
-							</div>
-							<div class="mt-12 sm:mt-16 lg:mt-0 lg:col-start-1">
-								<div class="p-4 max-w-xl mx-auto lg:px-0 lg:m-0 lg:relative lg:h-full">
-									<img
-										class="w-full rounded-xl shadow-xl ring-1 ring-black ring-opacity-5 lg:absolute lg:right-0 lg:h-full lg:w-auto lg:max-w-none"
-										src="images/passky-languages.png"
-										alt="Passky languages"
-										loading="lazy"
-									/>
+					<div class="mt-24 lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-24 lg:items-center">
+						<div class="px-4 max-w-xl mx-auto sm:px-6 lg:max-w-none lg:mx-0 lg:px-0 lg:col-start-2">
+							<span class="h-12 w-12 rounded-md flex items-center justify-center bg-indigo-600"
+								><svg
+									class="h-6 w-6 text-white"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+									<path d="M7 16h-4l3.47 -4.66a2 2 0 1 0 -3.47 -1.54" />
+									<path d="M10 16v-8h4" />
+									<line x1="10" y1="12" x2="13" y2="12" />
+									<path d="M17 16v-6a2 2 0 0 1 4 0v6" />
+									<line x1="17" y1="13" x2="21" y2="13" /></svg
+							></span>
+							<div class="mt-6">
+								<h2 class="text-3xl font-extrabold tracking-tight text-white">Strong account protection for free</h2>
+								<p class="mt-4 text-lg text-gray-400">
+									Protect your account with an authenticator app, a YubiKey or any FIDO2 security key, with backup codes for emergencies. Every way to protect
+									your account is free, on every plan.
+								</p>
+								<div class="mt-6">
+									<a
+										href="download.html"
+										class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
+										>Get started</a
+									>
 								</div>
 							</div>
 						</div>
+						<div class="mt-12 px-4 max-w-xl mx-auto sm:px-6 lg:mt-0 lg:max-w-none lg:mx-0 lg:px-0 lg:col-start-1 lg:row-start-1">
+							<img class="w-full rounded-xl shadow-2xl ring-1 ring-white/10" src="images/yubikey.png" alt="A YubiKey security key" loading="lazy" />
+						</div>
 					</div>
-					<div class="relative mt-24">
-						<div class="lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:grid-flow-col-dense lg:gap-24">
-							<div class="px-4 max-w-xl mx-auto sm:px-6 lg:py-16 lg:max-w-none lg:mx-0 lg:px-0">
-								<div>
-									<div>
-										<span class="h-12 w-12 rounded-md flex items-center justify-center bg-indigo-600">
-											<svg
-												class="h-6 w-6 text-white"
-												xmlns="http://www.w3.org/2000/svg"
-												fill="none"
-												viewBox="0 0 24 24"
-												stroke="currentColor"
-												stroke-width="1.5"
-												stroke-linecap="round"
-												stroke-linejoin="round"
-												aria-hidden="true"
-											>
-												<path stroke="none" d="M0 0h24v24H0z" fill="none" />
-												<path d="M3 21v-4a4 4 0 1 1 4 4h-4" />
-												<path d="M21 3a16 16 0 0 0 -12.8 10.2" />
-												<path d="M21 3a16 16 0 0 1 -10.2 12.8" />
-												<path d="M10.6 9a9 9 0 0 1 4.4 4.4" />
-											</svg>
-										</span>
-									</div>
-									<div class="mt-6">
-										<h2 class="text-3xl font-extrabold tracking-tight text-white">Multiple themes</h2>
-										<p class="mt-4 text-lg text-gray-500">
-											Customize the look and feel to your desires! Select from countless pre-built themes or make your own one in less than five minutes.
-										</p>
-										<div class="mt-6">
-											<a
-												href="download.html"
-												class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
-												>Get started</a
-											>
-										</div>
-									</div>
+					<div class="mt-24 lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-24 lg:items-center">
+						<div class="px-4 max-w-xl mx-auto sm:px-6 lg:max-w-none lg:mx-0 lg:px-0">
+							<span class="h-12 w-12 rounded-md flex items-center justify-center bg-indigo-600"
+								><svg
+									class="h-6 w-6 text-white"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+									<polyline points="6 21 21 6 18 3 3 18 6 21" />
+									<line x1="15" y1="6" x2="18" y2="9" />
+									<path d="M9 3a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2" />
+									<path d="M19 13a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2" /></svg
+							></span>
+							<div class="mt-6">
+								<h2 class="text-3xl font-extrabold tracking-tight text-white">Strong passwords and password health</h2>
+								<p class="mt-4 text-lg text-gray-400">
+									Generate strong passwords in one click, and let Passky find the weak, reused and old ones so you know which accounts to fix first.
+								</p>
+								<div class="mt-6">
+									<a
+										href="download.html"
+										class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
+										>Get started</a
+									>
 								</div>
 							</div>
-							<div class="mt-12 sm:mt-16 lg:mt-0">
-								<div class="pl-4 -mr-48 sm:pl-6 md:-mr-16 lg:px-0 lg:m-0 lg:relative lg:h-full">
-									<img
-										class="w-full rounded-xl ring-opacity-5 lg:absolute lg:left-0 lg:h-full lg:w-auto lg:max-w-none"
-										src="images/passky-themes.png"
-										alt="Passky themes"
-										loading="lazy"
-									/>
+						</div>
+						<div class="mt-12 px-4 max-w-xl mx-auto sm:px-6 lg:mt-0 lg:max-w-none lg:mx-0 lg:px-0">
+							<img
+								class="w-full rounded-xl shadow-2xl ring-1 ring-white/10"
+								src="images/app/generator.webp"
+								alt="The Passky password generator"
+								loading="lazy"
+							/>
+						</div>
+					</div>
+					<div class="mt-24 lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:gap-24 lg:items-center">
+						<div class="px-4 max-w-xl mx-auto sm:px-6 lg:max-w-none lg:mx-0 lg:px-0 lg:col-start-2">
+							<span class="h-12 w-12 rounded-md flex items-center justify-center bg-indigo-600"
+								><svg
+									class="h-6 w-6 text-white"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 24 24"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+									<path d="M5 7l5 5l-5 5" />
+									<line x1="12" y1="19" x2="19" y2="19" /></svg
+							></span>
+							<div class="mt-6">
+								<h2 class="text-3xl font-extrabold tracking-tight text-white">SSH agent</h2>
+								<p class="mt-4 text-lg text-gray-400">
+									Use the SSH keys in your vault with ssh and Git on Windows, macOS and Linux, and with PuTTY, WinSCP and MobaXterm on Windows. Passky asks
+									before every use, and can create post-quantum SSH and PGP keys.
+								</p>
+								<div class="mt-6">
+									<a
+										href="download.html"
+										class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
+										>Get started</a
+									>
 								</div>
+							</div>
+						</div>
+						<div class="mt-12 px-4 max-w-xl mx-auto sm:px-6 lg:mt-0 lg:max-w-none lg:mx-0 lg:px-0 lg:col-start-1 lg:row-start-1">
+							<img
+								class="w-full rounded-xl shadow-2xl ring-1 ring-white/10"
+								src="images/app/ssh-key.webp"
+								alt="An SSH key in the Passky vault"
+								loading="lazy"
+							/>
+						</div>
+					</div>
+					<div class="mt-32 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+						<p class="text-3xl text-center tracking-tight font-extrabold text-white sm:text-4xl">And there is more</p>
+						<div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+							<div class="rounded-lg border border-gray-700 bg-gray-800 p-6">
+								<span class="h-10 w-10 rounded-md flex items-center justify-center bg-indigo-600"
+									><svg
+										class="h-5 w-5 text-white"
+										xmlns="http://www.w3.org/2000/svg"
+										fill="none"
+										viewBox="0 0 24 24"
+										stroke="currentColor"
+										stroke-width="1.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+										<path d="M14 3v4a1 1 0 0 0 1 1h4" />
+										<path d="M5 13v-8a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2h-5.5m-9.5 -2h7m-3 -3l3 3l-3 3" /></svg
+								></span>
+								<h3 class="mt-4 text-lg font-semibold text-white">Easy switching</h3>
+								<p class="mt-2 text-base text-gray-400">
+									Import from Bitwarden, 1Password, LastPass, Dashlane, NordPass, Keeper, KeePassXC, Chrome and Firefox, and export at any time.
+								</p>
+							</div>
+							<div class="rounded-lg border border-gray-700 bg-gray-800 p-6">
+								<span class="h-10 w-10 rounded-md flex items-center justify-center bg-indigo-600"
+									><svg
+										class="h-5 w-5 text-white"
+										xmlns="http://www.w3.org/2000/svg"
+										fill="none"
+										viewBox="0 0 24 24"
+										stroke="currentColor"
+										stroke-width="1.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+										<polyline points="12 8 12 12 14 14" />
+										<path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5" /></svg
+								></span>
+								<h3 class="mt-4 text-lg font-semibold text-white">Rollback protection</h3>
+								<p class="mt-2 text-base text-gray-400">
+									Your devices notice when the server hides items, brings back an older copy of an item or rolls the whole vault back.
+								</p>
+							</div>
+							<div class="rounded-lg border border-gray-700 bg-gray-800 p-6">
+								<span class="h-10 w-10 rounded-md flex items-center justify-center bg-indigo-600"
+									><svg
+										class="h-5 w-5 text-white"
+										xmlns="http://www.w3.org/2000/svg"
+										fill="none"
+										viewBox="0 0 24 24"
+										stroke="currentColor"
+										stroke-width="1.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+										<rect x="3" y="4" width="18" height="8" rx="3" />
+										<rect x="3" y="12" width="18" height="8" rx="3" />
+										<line x1="7" y1="8" x2="7" y2="8.01" />
+										<line x1="7" y1="16" x2="7" y2="16.01" /></svg
+								></span>
+								<h3 class="mt-4 text-lg font-semibold text-white">Your server or ours</h3>
+								<p class="mt-2 text-base text-gray-400">Use the official servers in Europe and America, or run your own Passky Server.</p>
+							</div>
+							<div class="rounded-lg border border-gray-700 bg-gray-800 p-6">
+								<span class="h-10 w-10 rounded-md flex items-center justify-center bg-indigo-600"
+									><svg
+										class="h-5 w-5 text-white"
+										xmlns="http://www.w3.org/2000/svg"
+										fill="none"
+										viewBox="0 0 24 24"
+										stroke="currentColor"
+										stroke-width="1.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+										<circle cx="12" cy="12" r="9" />
+										<line x1="3.6" y1="9" x2="20.4" y2="9" />
+										<line x1="3.6" y1="15" x2="20.4" y2="15" />
+										<path d="M11.5 3a17 17 0 0 0 0 18" />
+										<path d="M12.5 3a17 17 0 0 1 0 18" /></svg
+								></span>
+								<h3 class="mt-4 text-lg font-semibold text-white">Your language</h3>
+								<p class="mt-2 text-base text-gray-400">Passky speaks English, German, French and Slovenian and follows the language of your system.</p>
+							</div>
+							<div class="rounded-lg border border-gray-700 bg-gray-800 p-6">
+								<span class="h-10 w-10 rounded-md flex items-center justify-center bg-indigo-600"
+									><svg
+										class="h-5 w-5 text-white"
+										xmlns="http://www.w3.org/2000/svg"
+										fill="none"
+										viewBox="0 0 24 24"
+										stroke="currentColor"
+										stroke-width="1.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+										<polyline points="7 8 3 12 7 16" />
+										<polyline points="17 8 21 12 17 16" />
+										<line x1="14" y1="4" x2="10" y2="20" /></svg
+								></span>
+								<h3 class="mt-4 text-lg font-semibold text-white">Open source</h3>
+								<p class="mt-2 text-base text-gray-400">
+									Every line of Passky is open source under the EUPL-1.2, so anyone can check how your data is protected.
+								</p>
+							</div>
+							<div class="rounded-lg border border-gray-700 bg-gray-800 p-6">
+								<span class="h-10 w-10 rounded-md flex items-center justify-center bg-indigo-600"
+									><svg
+										class="h-5 w-5 text-white"
+										xmlns="http://www.w3.org/2000/svg"
+										fill="none"
+										viewBox="0 0 24 24"
+										stroke="currentColor"
+										stroke-width="1.5"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+										<rect x="5" y="11" width="14" height="10" rx="2" />
+										<circle cx="12" cy="16" r="1" />
+										<path d="M8 11v-4a4 4 0 0 1 8 0v4" /></svg
+								></span>
+								<h3 class="mt-4 text-lg font-semibold text-white">Zero knowledge</h3>
+								<p class="mt-2 text-base text-gray-400">
+									Your master password never leaves your device. Argon2id turns it into your keys, and every item is encrypted with XChaCha20-Poly1305.
+								</p>
 							</div>
 						</div>
 					</div>

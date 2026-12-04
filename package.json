@@ -17,6 +17,6 @@
 	},
 	"homepage": "https://github.com/Rabbit-Company/Passky-Main-Website#readme",
 	"devDependencies": {
-		"tailwindcss": "^4.2.1"
+		"tailwindcss": "^4.3.5"
 	}
 }

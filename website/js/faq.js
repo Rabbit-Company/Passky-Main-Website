@@ -1,13 +1,20 @@
 const questions = {
 	"I have forgotten my username. Where can I find it?":
-		"Under 'Sign up' button in Passky Client you will find a button called 'Forgot username?'. If you click this button, a dialog will open and request Passky server and your email. If you have entered the information correctly and clicked on the button 'Send', you will receive an email with all usernames connected with your email.",
-	"I have forgotten my master password. Where can I find it?":
-		"The master password is used to encrypt and decrypt your passwords and messages. Master password never leaves your computer, so if you have forgotten it your data can't be recovered.",
-	"What encryptions does Passky uses?": "Passky uses XChaCha20 for password encryption and Argon2id for password hashing (Salt included).",
-	"What happens when my Premium account expire?":
-		"You will still be able to view, edit and delete passwords, but you won't be able to add any new password if you have reached the password limit.",
-	"Why do you define Passky as lightweight?":
-		"Passky Server is written with less than 3000 lines of code, while other password managers are usually written with more than 400 000 lines of code. This also makes Passky more maintainable and much harder for bugs and vulnerabilities to squeeze in.",
+		"Select 'Forgot username?' on the sign in screen of any Passky app, choose your server and enter your email address. You will get an email with every username registered with that address.",
+	"I have forgotten my master password. Can you recover it?":
+		"No. Your master password never leaves your device and it is the only way to open your vault, so neither we nor the server can recover it or your data. Keep it somewhere safe, for example written down at home.",
+	"Does my Passky 8 account work with Passky 10?":
+		"Yes. Sign in with your usual username and master password. Passky 10 then offers to upgrade your account security, which adds stronger key derivation and tamper protection for every item. Sharing needs the upgrade, and after it apps older than version 10 can no longer sign in to your account, so update all your devices first.",
+	"Which Passky Server version does Passky 10 need?":
+		"Passky Server 10.1 or newer. The official servers in Europe and America already run it. If you host your own server, update it before you update your apps.",
+	"How does Passky encrypt my data?":
+		"Argon2id turns your master password into your keys on your device. Every item is encrypted with XChaCha20-Poly1305 before it leaves your device, and shared folders are protected with X25519 together with post-quantum ML-KEM-768. The server only ever stores encrypted data.",
+	"What happens when my Premium account expires?":
+		"You can still view, edit and delete everything in your vault, but you can not add new items while you are over the limit of the free plan.",
+	"Is self-hosting free?":
+		"Yes. Passky Server is open source, and on your own server you choose every limit yourself without a license key. The <a class='text-blue-400' href='configurator.html'>configurator</a> writes its settings for you.",
+	"Why do you call Passky unbloated?":
+		"Passky does one job, keeping your logins and keys safe, and leaves out everything else. The apps contain no ads or tracking, and the whole server is under 8000 lines of code, small enough for anyone to read and check.",
 };
 
 let faqHtml = "";

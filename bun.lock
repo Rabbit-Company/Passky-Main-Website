@@ -5,11 +5,11 @@
     "": {
       "name": "passky-main-website",
       "devDependencies": {
-        "tailwindcss": "^4.2.1",
+        "tailwindcss": "^4.3.5",
       },
     },
   },
   "packages": {
-    "tailwindcss": ["tailwindcss@4.2.1", "", {}, "sha512-/tBrSQ36vCleJkAOsy9kbNTgaxvGbyOamC30PRePTQe/o1MFwEKHQk4Cn7BNGaPtjp+PuUrByJehM1hgxfq4sw=="],
+    "tailwindcss": ["tailwindcss@4.3.5", "", {}, "sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ=="],
   }
 }

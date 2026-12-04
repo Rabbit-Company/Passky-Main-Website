@@ -4,7 +4,7 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Passky</title>
-		<meta name="description" content="Passky is a simple, modern, lightweight, open-source and secure password manager." />
+		<meta name="description" content="Write the .env file for your own Passky Server 10.1 in the browser." />
 		<meta name="keywords" content="Passky, passky, Password manager, password manager, open source" />
 		<meta name="author" content="Rabbit Company" />
 		<link rel="shortcut icon" type="image/png" href="images/logo.png" />
@@ -109,9 +109,8 @@
 					<div class="space-y-5 sm:space-y-4 md:max-w-xl lg:max-w-3xl xl:max-w-none">
 						<h2 class="text-3xl font-extrabold text-white tracking-tight sm:text-4xl mb-4">Passky Server Configurator</h2>
 						<span class="text-sm text-gray-500"
-							>This intuitive tool guides you through a series of simple questions to gather the necessary information for your Passky server setup. Once you've
-							provided the details, the configurator generates a custom .env file tailored to your specifications. Simply upload this file to your server, and
-							you're ready to go.</span
+							>Answer the questions below and the configurator writes a .env file for Passky Server 10.1 and newer. Put it next to docker-compose.yml on your
+							server, and you're ready to go. Everything happens in your browser, nothing is sent anywhere.</span
 						>
 					</div>
 
@@ -119,9 +118,8 @@
 						<div class="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-3">
 							<div class="px-4 sm:px-0">
 								<h2 class="text-base font-semibold leading-7 text-gray-400">Server Settings</h2>
-								<p class="mt-1 text-sm leading-6 text-gray-500">Settings for the server where Passky Server is deployed.</p>
+								<p class="mt-1 text-sm leading-6 text-gray-500">Settings for the server where Passky Server runs.</p>
 							</div>
-
 							<div class="bg-gray-800 shadow-xs ring-1 ring-gray-900/5 sm:rounded-xl md:col-span-2">
 								<div class="px-4 py-6 sm:p-8">
 									<div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
@@ -135,22 +133,20 @@
 													name="server-cores"
 													type="number"
 													value="1"
-													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 												/>
 												<p class="mt-1 text-sm leading-6 text-gray-500">
-													Specifies the number of virtual CPUs allocated to the server. This setting helps calculate CPU usage. If you are unsure of the
-													appropriate number, use 1 as a default value.
+													The number of CPU cores or threads of the server, used to show CPU usage. If you are not sure, use 1.
 												</p>
 											</div>
 										</div>
-
 										<div class="sm:col-span-4">
-											<label for="country" class="block text-sm font-medium leading-6 text-gray-400">Country <span class="text-red-400">*</span></label>
+											<label for="server-country" class="block text-sm font-medium leading-6 text-gray-400">Country <span class="text-red-400">*</span></label>
 											<div class="mt-2">
 												<select
 													id="server-country"
-													name="country"
-													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+													name="server-country"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 												>
 													<option value="AF">Afghanistan</option>
 													<option value="AX">Åland Islands</option>
@@ -402,9 +398,40 @@
 													<option value="ZM">Zambia</option>
 													<option value="ZW">Zimbabwe</option>
 												</select>
+												<p class="mt-1 text-sm leading-6 text-gray-500">The country where the server is hosted. Users see it when they choose a server.</p>
+											</div>
+										</div>
+										<div class="sm:col-span-4">
+											<label for="trusted-proxies" class="block text-sm font-medium leading-6 text-gray-400">Trusted proxies</label>
+											<div class="mt-2">
+												<input
+													id="trusted-proxies"
+													name="trusted-proxies"
+													type="text"
+													value=""
+													placeholder="none"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+												/>
 												<p class="mt-1 text-sm leading-6 text-gray-500">
-													This field is used to indicate the country where the server is located. It is primarily for public information, allowing users to
-													choose servers that are geographically closest to them or to select servers in a specific country for data residency preferences.
+													Comma separated IP addresses or CIDR ranges of reverse proxies allowed to pass on the client IP address. Leave empty to trust loopback
+													and private networks, such as Docker and a reverse proxy on your network. Use <code>none</code> when Passky receives connections
+													straight from the internet.
+												</p>
+											</div>
+										</div>
+										<div class="sm:col-span-4">
+											<label for="burrowgate-secret" class="block text-sm font-medium leading-6 text-gray-400">BurrowGate origin secret</label>
+											<div class="mt-2">
+												<input
+													id="burrowgate-secret"
+													name="burrowgate-secret"
+													type="password"
+													value=""
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+												/>
+												<p class="mt-1 text-sm leading-6 text-gray-500">
+													Only if your server is behind <a class="text-blue-400" href="https://burrowgate.org" target="_blank">BurrowGate</a>. Passky then
+													accepts only requests signed by BurrowGate.
 												</p>
 											</div>
 										</div>
@@ -416,9 +443,8 @@
 						<div class="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-3">
 							<div class="px-4 sm:px-0">
 								<h2 class="text-base font-semibold leading-7 text-gray-400">Admin Panel Settings</h2>
-								<p class="mt-1 text-sm leading-6 text-gray-500">Settings related to Admin Panel.</p>
+								<p class="mt-1 text-sm leading-6 text-gray-500">The admin panel lets you manage accounts and license keys and see the health of the server.</p>
 							</div>
-
 							<div class="bg-gray-800 shadow-xs ring-1 ring-gray-900/5 sm:rounded-xl md:col-span-2">
 								<div class="px-4 py-6 sm:p-8">
 									<div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
@@ -430,134 +456,148 @@
 													name="admin-username"
 													type="text"
 													value="admin"
-													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 												/>
-												<p class="mt-1 text-sm leading-6 text-gray-500">
-													Enter the username for accessing the Admin Panel. This username is required to log in and manage administrative settings and
-													functions.
-												</p>
 											</div>
 										</div>
-
 										<div class="sm:col-span-4">
 											<label for="admin-password" class="block text-sm font-medium leading-6 text-gray-400">Password <span class="text-red-400">*</span></label>
 											<div class="mt-2">
 												<input
 													id="admin-password"
 													name="admin-password"
-													type="password"
-													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+													type="text"
+													value=""
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 												/>
+												<button
+													id="admin-password-generate"
+													type="button"
+													class="mt-2 bg-gray-700 text-gray-100 hover:bg-gray-600 px-3 py-2 rounded-md text-sm font-medium"
+												>
+													Generate a strong password
+												</button>
 												<p class="mt-1 text-sm leading-6 text-gray-500">
-													Enter a secure password for accessing the Admin Panel. This password protects administrative functions and settings, so choose a
-													strong, unique password to ensure the security of your system.
+													Use a long random password. The server warns at startup when the password is weak, and the admin panel stays off without one.
 												</p>
 											</div>
 										</div>
-
 										<div class="sm:col-span-4">
-											<label class="block text-sm font-medium leading-6 text-gray-400">Two-Factor Authentication (2FA)</label>
-											<div class="mt-2">
-												<input id="admin-2fa-secret" type="hidden" />
-												<button
-													id="admin-2fa-btn"
-													class="bg-green-700 text-gray-100 hover:bg-green-800 hover:text-white px-3 py-2 rounded-md text-sm font-medium"
-												>
-													Enable
-												</button>
-												<div id="admin-2fa-settings" class="hidden mt-2">
-													<div class="bg-white p-8 flex justify-center items-center h-full">
-														<div id="qrcode"></div>
-													</div>
-													<p class="mt-1 text-sm leading-6 text-gray-500">
-														Scan this QR code with your authenticator app to add an extra layer of security to your account.
-													</p>
-												</div>
-											</div>
-										</div>
-
-										<div class="sm:col-span-4">
-											<label for="admin-yubico-key" class="block text-sm font-medium leading-6 text-gray-400">Yubico One-Time Password (Yubico OTP)</label>
-											<div class="mt-2">
-												<input id="admin-yubico-keys" type="text" class="hidden" />
-												<ul id="admin-yubico-keys-list"></ul>
-												<input
-													id="admin-yubico-key"
-													name="admin-yubico-key"
-													type="text"
-													value=""
-													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
-												/>
-												<button
-													id="admin-yubico-add-btn"
-													class="mt-2 bg-green-700 text-gray-100 hover:bg-green-800 hover:text-white px-3 py-2 rounded-md text-sm font-medium"
-												>
-													Add
-												</button>
-												<button
-													id="admin-yubico-remove-btn"
-													class="mt-2 bg-red-700 text-gray-100 hover:bg-red-800 hover:text-white px-3 py-2 rounded-md text-sm font-medium"
-												>
-													Remove
-												</button>
-												<div class="mt-4">
-													<ol class="ml-5 list-decimal text-gray-500 text-sm leading-6">
-														<li>Insert your Yubikey into the computer</li>
-														<li>Click on Input</li>
-														<li>Press the gold button located on your Yubikey</li>
-													</ol>
-												</div>
-											</div>
-										</div>
-
-										<div class="sm:col-span-4">
-											<label for="admin-captcha-sitekey" class="block text-sm font-medium leading-6 text-gray-400"
-												>Captcha (Cloudflare Turnstile) <span class="text-red-400">*</span></label
+											<label for="admin-session-ttl" class="block text-sm font-medium leading-6 text-gray-400"
+												>Session length in seconds <span class="text-red-400">*</span></label
 											>
-											<div class="mt-2 bg-yellow-900 pr-4 pl-4 pt-2 pb-2 rounded-md">
-												<label class="text-xs font-medium text-yellow-500">Use the default settings if you do not provide your own.</label>
-											</div>
 											<div class="mt-2">
-												<label for="admin-captcha-sitekey" class="text-sm font-medium text-gray-500">Site Key</label>
 												<input
-													id="admin-captcha-sitekey"
-													name="admin-captcha-sitekey"
+													id="admin-session-ttl"
+													name="admin-session-ttl"
+													type="number"
+													value="3600"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+												/>
+												<p class="mt-1 text-sm leading-6 text-gray-500">How long an admin stays signed in. At least 60.</p>
+											</div>
+										</div>
+										<div class="sm:col-span-4 bg-yellow-900 px-4 py-2 rounded-md">
+											<p class="text-xs font-medium text-yellow-500">Leave the Cloudflare Turnstile test keys below if you do not use your own.</p>
+										</div>
+										<div class="sm:col-span-4">
+											<label for="captcha-sitekey" class="block text-sm font-medium leading-6 text-gray-400"
+												>Cloudflare Turnstile site key <span class="text-red-400">*</span></label
+											>
+											<div class="mt-2">
+												<input
+													id="captcha-sitekey"
+													name="captcha-sitekey"
 													type="text"
 													value="1x00000000000000000000AA"
 													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 												/>
-												<p class="mt-1 mb-2 text-sm leading-6 text-gray-500">
-													Enter the Site Key provided by
-													<a class="text-blue-400" href="https://developers.cloudflare.com/turnstile/get-started/#get-a-sitekey-and-secret-key" target="_blank"
-														>Cloudflare Turnstile</a
-													>. This key is used to integrate the captcha service into your site and display the captcha widget to users.
+												<p class="mt-1 text-sm leading-6 text-gray-500">
+													The site key from
+													<a class="text-blue-400" href="https://developers.cloudflare.com/turnstile/get-started/" target="_blank">Cloudflare Turnstile</a>. The
+													captcha protects creating accounts.
 												</p>
-												<label for="admin-captcha-secretkey" class="mt-4 text-sm font-medium text-gray-500">Secret Key</label>
+											</div>
+										</div>
+										<div class="sm:col-span-4">
+											<label for="captcha-secretkey" class="block text-sm font-medium leading-6 text-gray-400"
+												>Cloudflare Turnstile secret key <span class="text-red-400">*</span></label
+											>
+											<div class="mt-2">
 												<input
-													id="admin-captcha-secretkey"
-													name="admin-captcha-secretkey"
+													id="captcha-secretkey"
+													name="captcha-secretkey"
 													type="password"
 													value="1x0000000000000000000000000000000AA"
 													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 												/>
+												<p class="mt-1 text-sm leading-6 text-gray-500">The secret key that belongs to the site key.</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-3">
+							<div class="px-4 sm:px-0">
+								<h2 class="text-base font-semibold leading-7 text-gray-400">Security Keys</h2>
+								<p class="mt-1 text-sm leading-6 text-gray-500">Let users protect their accounts with FIDO2 security keys and YubiKeys.</p>
+							</div>
+							<div class="bg-gray-800 shadow-xs ring-1 ring-gray-900/5 sm:rounded-xl md:col-span-2">
+								<div class="px-4 py-6 sm:p-8">
+									<div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
+										<div class="sm:col-span-4">
+											<label for="webauthn-rp-id" class="block text-sm font-medium leading-6 text-gray-400">Web vault domain</label>
+											<div class="mt-2">
+												<input
+													id="webauthn-rp-id"
+													name="webauthn-rp-id"
+													type="text"
+													value=""
+													placeholder="vault.example.com"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+												/>
 												<p class="mt-1 text-sm leading-6 text-gray-500">
-													Enter the Secret Key provided by
-													<a class="text-blue-400" href="https://developers.cloudflare.com/turnstile/get-started/#get-a-sitekey-and-secret-key" target="_blank"
-														>Cloudflare Turnstile</a
-													>. This key is used for server-side verification of captcha responses to ensure they are valid and secure.
+													The domain of your Passky web vault, for example <code>vault.example.com</code>. Security keys are bound to this domain and stay off
+													while it is empty.
 												</p>
 											</div>
 										</div>
-
 										<div class="sm:col-span-4">
-											<label for="admin-captcha-sitekey" class="block text-sm font-medium leading-6 text-gray-400"
-												>YubiKey <span class="text-red-400">*</span></label
-											>
-											<div class="mt-2 bg-yellow-900 pr-4 pl-4 pt-2 pb-2 rounded-md">
-												<label class="text-xs font-medium text-yellow-500">Use the default settings if you do not provide your own.</label>
-											</div>
+											<label for="webauthn-rp-name" class="block text-sm font-medium leading-6 text-gray-400">Name shown during registration</label>
 											<div class="mt-2">
-												<label for="yubi-cloud" class="text-sm font-medium text-gray-500">YubiCloud</label>
+												<input
+													id="webauthn-rp-name"
+													name="webauthn-rp-name"
+													type="text"
+													value="Passky"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+												/>
+												<p class="mt-1 text-sm leading-6 text-gray-500">The name browsers and security keys show when a user adds a key.</p>
+											</div>
+										</div>
+										<div class="sm:col-span-4">
+											<label for="webauthn-origins" class="block text-sm font-medium leading-6 text-gray-400">Allowed origins</label>
+											<div class="mt-2">
+												<input
+													id="webauthn-origins"
+													name="webauthn-origins"
+													type="text"
+													value=""
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+												/>
+												<p class="mt-1 text-sm leading-6 text-gray-500">
+													Comma separated origins allowed to use security keys. Leave empty to allow your web vault domain over https and the Passky desktop
+													app.
+												</p>
+											</div>
+										</div>
+										<div class="sm:col-span-4">
+											<label for="yubi-cloud" class="block text-sm font-medium leading-6 text-gray-400"
+												>YubiCloud URL <span class="text-red-400">*</span></label
+											>
+											<div class="mt-2">
 												<input
 													id="yubi-cloud"
 													name="yubi-cloud"
@@ -565,8 +605,14 @@
 													value="https://api.yubico.com/wsapi/2.0/verify"
 													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 												/>
-												<p class="mt-1 mb-2 text-sm leading-6 text-gray-500">If you want to self-host YubiCloud you can change this URL to your own.</p>
-												<label for="yubi-id" class="mt-4 text-sm font-medium text-gray-500">Yubi ID</label>
+												<p class="mt-1 text-sm leading-6 text-gray-500">For YubiKey one time passwords. Change it only if you host your own YubiCloud.</p>
+											</div>
+										</div>
+										<div class="sm:col-span-4">
+											<label for="yubi-id" class="block text-sm font-medium leading-6 text-gray-400"
+												>YubiCloud client ID <span class="text-red-400">*</span></label
+											>
+											<div class="mt-2">
 												<input
 													id="yubi-id"
 													name="yubi-id"
@@ -575,8 +621,7 @@
 													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 												/>
 												<p class="mt-1 text-sm leading-6 text-gray-500">
-													You can use our ID, or create your own
-													<a class="text-blue-400" href="https://upgrade.yubico.com/getapikey/" target="_blank">here</a>.
+													You can use ours or <a class="text-blue-400" href="https://upgrade.yubico.com/getapikey/" target="_blank">get your own</a>.
 												</p>
 											</div>
 										</div>
@@ -588,15 +633,14 @@
 						<div class="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-3">
 							<div class="px-4 sm:px-0">
 								<h2 class="text-base font-semibold leading-7 text-gray-400">Account Settings</h2>
-								<p class="mt-1 text-sm leading-6 text-gray-500">Settings related to accounts.</p>
+								<p class="mt-1 text-sm leading-6 text-gray-500">Limits for accounts on this server.</p>
 							</div>
-
 							<div class="bg-gray-800 shadow-xs ring-1 ring-gray-900/5 sm:rounded-xl md:col-span-2">
 								<div class="px-4 py-6 sm:p-8">
 									<div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
 										<div class="sm:col-span-4">
 											<label for="account-max" class="block text-sm font-medium leading-6 text-gray-400"
-												>Account Limit <span class="text-red-400">*</span></label
+												>Account limit <span class="text-red-400">*</span></label
 											>
 											<div class="mt-2">
 												<input
@@ -604,18 +648,14 @@
 													name="account-max"
 													type="number"
 													value="100"
-													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 												/>
-												<p class="mt-1 text-sm leading-6 text-gray-500">
-													Specify the maximum number of accounts that can be created on this Passky server. Enter a numerical value to set a limit, or use -1
-													for unlimited accounts.
-												</p>
+												<p class="mt-1 text-sm leading-6 text-gray-500">How many accounts can be created on this server. Use -1 for no limit.</p>
 											</div>
 										</div>
-
 										<div class="sm:col-span-4">
 											<label for="account-password-limit" class="block text-sm font-medium leading-6 text-gray-400"
-												>Passwords per Account Limit <span class="text-red-400">*</span></label
+												>Items per account <span class="text-red-400">*</span></label
 											>
 											<div class="mt-2">
 												<input
@@ -623,19 +663,16 @@
 													name="account-password-limit"
 													type="number"
 													value="1000"
-													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 												/>
 												<p class="mt-1 text-sm leading-6 text-gray-500">
-													Specify the maximum number of passwords that each account can store. Enter a numerical value to set a limit, or use -1 for unlimited
-													passwords. This limit will apply to all newly created accounts. Note that you can still change this value for individual accounts
-													within the Admin Panel.
+													How many items each new account can store. Use -1 for no limit. You can change it for single accounts in the admin panel.
 												</p>
 											</div>
 										</div>
-
 										<div class="sm:col-span-4">
 											<label for="account-premium" class="block text-sm font-medium leading-6 text-gray-400"
-												>Passwords per Premium Account Limit <span class="text-red-400">*</span></label
+												>Items per premium account <span class="text-red-400">*</span></label
 											>
 											<div class="mt-2">
 												<input
@@ -643,12 +680,10 @@
 													name="account-premium"
 													type="number"
 													value="-1"
-													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 												/>
 												<p class="mt-1 text-sm leading-6 text-gray-500">
-													Specify the maximum number of passwords that each premium account can store. Enter a numerical value to set a limit, or use -1 for
-													unlimited passwords. This limit will apply to all accounts upgraded to premium status. In the Admin Panel, license keys can be
-													generated and, when used by users, this limit will then apply to their accounts.
+													How many items an account can store after redeeming a license key from the admin panel. Use -1 for no limit.
 												</p>
 											</div>
 										</div>
@@ -660,16 +695,15 @@
 						<div class="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-3">
 							<div class="px-4 sm:px-0">
 								<h2 class="text-base font-semibold leading-7 text-gray-400">Database Settings</h2>
-								<p class="mt-1 text-sm leading-6 text-gray-500">Settings related to a database.</p>
+								<p class="mt-1 text-sm leading-6 text-gray-500">Where Passky Server keeps accounts and encrypted vaults.</p>
 							</div>
-
 							<div class="bg-gray-800 shadow-xs ring-1 ring-gray-900/5 sm:rounded-xl md:col-span-2">
 								<div class="px-4 py-6 sm:p-8">
 									<div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
 										<fieldset class="sm:col-span-4">
-											<legend class="text-sm font-semibold leading-6 text-gray-400">Database Type <span class="text-red-400">*</span></legend>
-											<p class="mt-1 text-sm leading-6 text-gray-500">Choose the type of database for your Passky server.</p>
-											<div class="mt-6 space-y-2">
+											<legend class="text-sm font-semibold leading-6 text-gray-400">Database <span class="text-red-400">*</span></legend>
+											<p class="mt-1 text-sm leading-6 text-gray-500">SQLite needs no setup and is a good start for most servers.</p>
+											<div class="mt-4 space-y-2">
 												<div class="flex items-center gap-x-3">
 													<input
 														checked
@@ -682,127 +716,163 @@
 												</div>
 												<div class="flex items-center gap-x-3">
 													<input id="database-mysql" name="database-type" type="radio" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600" />
-													<label for="database-mysql" class="block text-sm font-medium leading-6 text-gray-400">MySQL</label>
+													<label for="database-mysql" class="block text-sm font-medium leading-6 text-gray-400">MySQL or MariaDB</label>
 												</div>
-											</div>
-											<p class="mt-4 text-sm leading-6 text-gray-500">
-												Select SQLite if you are unsure how to self-host a MySQL database or if you are setting up a small instance. SQLite is a lightweight,
-												file-based database that is easy to manage.
-											</p>
-
-											<label for="database-cache-type" class="mt-2 block text-sm font-medium leading-6 text-gray-400"
-												>Database Cache Type <span class="text-red-400">*</span></label
-											>
-											<div class="mt-2">
-												<select
-													id="database-cache-type"
-													name="database-cache-type"
-													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
-												>
-													<option value="0">No Cache</option>
-													<option value="1">Estimated Row Count</option>
-													<option value="2">Daily Accurate Row Count</option>
-													<option value="3">Daily Estimated Row Count</option>
-												</select>
-												<div class="mt-2 text-sm leading-6 text-gray-500">
-													<ul class="ml-5 list-disc text-gray-500 text-sm leading-6">
-														<li><b>No Cache</b>: Disables caching. Data is retrieved directly from the database without using a cache.</li>
-														<li><b>Estimated Row Count</b>: Retrieves an estimated number of rows. Provides faster performance with less accuracy.</li>
-														<li>
-															<b>Daily Accurate Row Count</b>: Retrieves an accurate row count, but this is calculated only once per day. The same value is
-															returned throughout the day.
-														</li>
-														<li>
-															<b>Daily Estimated Row Count</b>: Retrieves an estimated row count, calculated once per day. The same value is returned throughout
-															the day for better performance with reasonable accuracy.
-														</li>
-													</ul>
+												<div class="flex items-center gap-x-3">
+													<input
+														id="database-postgres"
+														name="database-type"
+														type="radio"
+														class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600"
+													/>
+													<label for="database-postgres" class="block text-sm font-medium leading-6 text-gray-400">PostgreSQL</label>
 												</div>
 											</div>
 										</fieldset>
-										<div id="sqlite-settings" class="sm:col-span-4 w-full p-4 bg-gray-700 rounded-md">
+										<div id="sqlite-settings" class="sm:col-span-4 w-full p-4 bg-gray-700 rounded-md space-y-6">
 											<div class="sm:col-span-4">
 												<label for="sqlite-name" class="block text-sm font-medium leading-6 text-gray-400"
-													>SQLite Settings <span class="text-red-400">*</span></label
+													>Database file name <span class="text-red-400">*</span></label
 												>
 												<div class="mt-2">
-													<label for="sqlite-name" class="text-sm font-medium text-gray-500">File Name</label>
 													<input
 														id="sqlite-name"
 														name="sqlite-name"
 														type="text"
 														value="passky"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<p class="mt-1 text-sm leading-6 text-gray-500">
-														Enter the name of the SQLite file (without the extension) that will be used to store your data.
-													</p>
+													<p class="mt-1 text-sm leading-6 text-gray-500">The file is created in the server's data folder.</p>
 												</div>
 											</div>
 										</div>
-										<div id="mysql-settings" class="hidden sm:col-span-4 w-full p-4 bg-gray-700 rounded-md">
+										<div id="mysql-settings" class="hidden sm:col-span-4 w-full p-4 bg-gray-700 rounded-md space-y-6">
 											<div class="sm:col-span-4">
-												<label for="mysql-host" class="block text-sm font-medium leading-6 text-gray-400"
-													>MySQL Settings <span class="text-red-400">*</span></label
-												>
+												<label for="mysql-host" class="block text-sm font-medium leading-6 text-gray-400">Host <span class="text-red-400">*</span></label>
 												<div class="mt-2">
-													<label for="mysql-host" class="text-sm font-medium text-gray-500">Host</label>
 													<input
 														id="mysql-host"
 														name="mysql-host"
 														type="text"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														value="passky-database"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="mysql-port" class="text-sm font-medium text-gray-500">Port</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="mysql-port" class="block text-sm font-medium leading-6 text-gray-400">Port <span class="text-red-400">*</span></label>
+												<div class="mt-2">
 													<input
 														id="mysql-port"
 														name="mysql-port"
 														type="number"
 														value="3306"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="mysql-database" class="text-sm font-medium text-gray-500">Database</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="mysql-database" class="block text-sm font-medium leading-6 text-gray-400"
+													>Database <span class="text-red-400">*</span></label
+												>
+												<div class="mt-2">
 													<input
 														id="mysql-database"
 														name="mysql-database"
 														type="text"
 														value="passky"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="mysql-user" class="text-sm font-medium text-gray-500">User</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="mysql-user" class="block text-sm font-medium leading-6 text-gray-400">User <span class="text-red-400">*</span></label>
+												<div class="mt-2">
 													<input
 														id="mysql-user"
 														name="mysql-user"
 														type="text"
 														value="passky"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="mysql-password" class="text-sm font-medium text-gray-500">Password</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="mysql-password" class="block text-sm font-medium leading-6 text-gray-400"
+													>Password <span class="text-red-400">*</span></label
+												>
+												<div class="mt-2">
 													<input
 														id="mysql-password"
 														name="mysql-password"
 														type="password"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														value=""
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<div class="mt-2 flex items-center gap-x-3">
-														<input
-															checked
-															id="mysql-ssl"
-															name="mysql-ssl"
-															type="checkbox"
-															class="mt-2 mb-2 block rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
-														/>
-														<label for="mysql-ssl" class="mt-2 mb-2 block text-sm font-medium leading-6 text-gray-400">Use SSL</label>
-													</div>
-													<label for="mysql-ca-certificate" class="mt-2 text-sm font-medium text-gray-500">CA Certificate</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4 relative flex gap-x-3">
+												<div class="flex h-6 items-center">
+													<input
+														id="mysql-ssl"
+														name="mysql-ssl"
+														type="checkbox"
+														class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600"
+													/>
+												</div>
+												<div class="text-sm leading-6">
+													<label for="mysql-ssl" class="font-medium text-gray-400">Use TLS</label>
+													<p class="text-gray-500">Encrypt the connection to the database.</p>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="mysql-ca-certificate" class="block text-sm font-medium leading-6 text-gray-400">CA certificate</label>
+												<div class="mt-2">
 													<input
 														id="mysql-ca-certificate"
 														name="mysql-ca-certificate"
 														type="text"
 														value="/etc/ssl/certs/ca-certificates.crt"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
+													<p class="mt-1 text-sm leading-6 text-gray-500">Used when TLS is on.</p>
 												</div>
+											</div>
+										</div>
+										<div id="postgres-settings" class="hidden sm:col-span-4 w-full p-4 bg-gray-700 rounded-md space-y-6">
+											<div class="sm:col-span-4">
+												<label for="postgres-url" class="block text-sm font-medium leading-6 text-gray-400"
+													>Connection URL <span class="text-red-400">*</span></label
+												>
+												<div class="mt-2">
+													<input
+														id="postgres-url"
+														name="postgres-url"
+														type="text"
+														value=""
+														placeholder="postgres://user:password@host:5432/passky"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+													/>
+													<p class="mt-1 text-sm leading-6 text-gray-500">For example <code>postgres://passky:password@localhost:5432/passky</code>.</p>
+												</div>
+											</div>
+										</div>
+										<div class="sm:col-span-4">
+											<label for="database-cache-mode" class="block text-sm font-medium leading-6 text-gray-400"
+												>Count cache <span class="text-red-400">*</span></label
+											>
+											<div class="mt-2">
+												<select
+													id="database-cache-mode"
+													name="database-cache-mode"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+												>
+													<option value="0" selected>One minute</option>
+													<option value="2">Twelve hours</option>
+												</select>
+												<p class="mt-1 text-sm leading-6 text-gray-500">
+													How long the server caches the number of users and items it shows publicly. Twelve hours is best for databases billed by rows read.
+												</p>
 											</div>
 										</div>
 									</div>
@@ -812,101 +882,52 @@
 
 						<div class="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-3">
 							<div class="px-4 sm:px-0">
-								<h2 class="text-base font-semibold leading-7 text-gray-400">Cache Settings</h2>
-								<p class="mt-1 text-sm leading-6 text-gray-500">Settings related to cache.</p>
+								<h2 class="text-base font-semibold leading-7 text-gray-400">Redis</h2>
+								<p class="mt-1 text-sm leading-6 text-gray-500">
+									Optional. Redis keeps sign in sessions when the server restarts. Without it they are kept in memory.
+								</p>
 							</div>
-
 							<div class="bg-gray-800 shadow-xs ring-1 ring-gray-900/5 sm:rounded-xl md:col-span-2">
 								<div class="px-4 py-6 sm:p-8">
 									<div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
-										<fieldset class="sm:col-span-4">
-											<legend class="text-sm font-semibold leading-6 text-gray-400">Cache Type <span class="text-red-400">*</span></legend>
-											<p class="mt-1 text-sm leading-6 text-gray-500">Choose the type of cache for your Passky server.</p>
-											<div class="mt-2 bg-yellow-900 pr-4 pl-4 pt-2 pb-2 rounded-md">
-												<label class="text-xs font-medium text-yellow-500">When using the official Docker image, use the default Redis configuration.</label>
+										<div class="sm:col-span-4">
+											<label for="redis-host" class="block text-sm font-medium leading-6 text-gray-400">Host</label>
+											<div class="mt-2">
+												<input
+													id="redis-host"
+													name="redis-host"
+													type="text"
+													value=""
+													placeholder="redis"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+												/>
+												<p class="mt-1 text-sm leading-6 text-gray-500">
+													Leave empty to keep sessions in memory. Start the host with <code>tls://</code> for an encrypted connection.
+												</p>
 											</div>
-											<div class="mt-6 space-y-2">
-												<div class="flex items-center gap-x-3">
-													<input
-														checked
-														id="cache-redis"
-														name="cache-redis"
-														type="radio"
-														class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600"
-													/>
-													<label for="cache-redis" class="block text-sm font-medium leading-6 text-gray-400">Redis</label>
-												</div>
+										</div>
+										<div class="sm:col-span-4">
+											<label for="redis-port" class="block text-sm font-medium leading-6 text-gray-400">Port</label>
+											<div class="mt-2">
+												<input
+													id="redis-port"
+													name="redis-port"
+													type="number"
+													value="6379"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+												/>
 											</div>
-										</fieldset>
-										<div class="sm:col-span-4 w-full p-4 bg-gray-700 rounded-md">
-											<div class="sm:col-span-4">
-												<label for="redis-internal-host" class="block text-sm font-medium leading-6 text-gray-400"
-													>Internal Cache (Redis) <span class="text-red-400">*</span></label
-												>
-												<div class="mt-2">
-													<label for="redis-internal-host" class="text-sm font-medium text-gray-500">Host</label>
-													<input
-														id="redis-internal-host"
-														name="redis-internal-host"
-														type="text"
-														value="127.0.0.1"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
-													/>
-													<label for="redis-internal-port" class="mt-1 text-sm font-medium text-gray-500">Port</label>
-													<input
-														id="redis-internal-port"
-														name="redis-internal-port"
-														type="number"
-														value="6379"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
-													/>
-													<label for="redis-internal-password" class="mt-1 text-sm font-medium text-gray-500">Password</label>
-													<input
-														id="redis-internal-password"
-														name="redis-internal-password"
-														type="password"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
-													/>
-													<p class="mt-1 text-sm leading-6 text-gray-500">
-														Configure internal Redis cache for your Passky server. This option is suitable for most deployments, providing efficient caching
-														within the server.
-													</p>
-												</div>
-											</div>
-											<div class="sm:col-span-4 mt-4">
-												<label for="redis-external-host" class="block text-sm font-medium leading-6 text-gray-400"
-													>External Cache (Redis) <span class="text-red-400">*</span></label
-												>
-												<div class="mt-2">
-													<label for="redis-external-host" class="text-sm font-medium text-gray-500">Host</label>
-													<input
-														id="redis-external-host"
-														name="redis-external-host"
-														type="text"
-														value="127.0.0.1"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
-													/>
-													<label for="redis-external-port" class="mt-1 text-sm font-medium text-gray-500">Port</label>
-													<input
-														id="redis-external-port"
-														name="redis-external-port"
-														type="number"
-														value="6379"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
-													/>
-													<label for="redis-external-password" class="mt-1 text-sm font-medium text-gray-500">Password</label>
-													<input
-														id="redis-external-password"
-														name="redis-external-password"
-														type="password"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
-													/>
-													<p class="mt-1 text-sm leading-6 text-gray-500">
-														Configure the external Redis cache for high availability deployments with multiple Passky servers. This option is recommended for
-														advanced setups requiring distributed caching. If you do not plan to use an external Redis instance, use the same configuration as
-														the internal Redis cache.
-													</p>
-												</div>
+										</div>
+										<div class="sm:col-span-4">
+											<label for="redis-password" class="block text-sm font-medium leading-6 text-gray-400">Password</label>
+											<div class="mt-2">
+												<input
+													id="redis-password"
+													name="redis-password"
+													type="password"
+													value=""
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+												/>
 											</div>
 										</div>
 									</div>
@@ -917,16 +938,14 @@
 						<div class="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-3">
 							<div class="px-4 sm:px-0">
 								<h2 class="text-base font-semibold leading-7 text-gray-400">Email Settings</h2>
-								<p class="mt-1 text-sm leading-6 text-gray-500">Settings related to email.</p>
+								<p class="mt-1 text-sm leading-6 text-gray-500">Optional. Email lets users get their username when they forget it.</p>
 							</div>
-
 							<div class="bg-gray-800 shadow-xs ring-1 ring-gray-900/5 sm:rounded-xl md:col-span-2">
 								<div class="px-4 py-6 sm:p-8">
 									<div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
 										<fieldset class="sm:col-span-4">
-											<legend class="text-sm font-semibold leading-6 text-gray-400">Email Sending Method <span class="text-red-400">*</span></legend>
-											<p class="mt-1 text-sm leading-6 text-gray-500">Choose the method of sending emails for your Passky server.</p>
-											<div class="mt-6 space-y-2">
+											<legend class="text-sm font-semibold leading-6 text-gray-400">Email <span class="text-red-400">*</span></legend>
+											<div class="mt-4 space-y-2">
 												<div class="flex items-center gap-x-3">
 													<input
 														checked
@@ -935,7 +954,7 @@
 														type="radio"
 														class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600"
 													/>
-													<label for="email-disabled" class="block text-sm font-medium leading-6 text-gray-400">Disabled</label>
+													<label for="email-disabled" class="block text-sm font-medium leading-6 text-gray-400">Off</label>
 												</div>
 												<div class="flex items-center gap-x-3">
 													<input id="email-smtp" name="email-method" type="radio" class="h-4 w-4 border-gray-300 text-indigo-600 focus:ring-indigo-600" />
@@ -943,56 +962,71 @@
 												</div>
 											</div>
 										</fieldset>
-										<div id="smtp-settings" class="hidden sm:col-span-4 w-full p-4 bg-gray-700 rounded-md">
+										<div id="smtp-settings" class="hidden sm:col-span-4 w-full p-4 bg-gray-700 rounded-md space-y-6">
 											<div class="sm:col-span-4">
-												<label for="smtp-host" class="block text-sm font-medium leading-6 text-gray-400"
-													>SMTP Settings <span class="text-red-400">*</span></label
-												>
+												<label for="smtp-host" class="block text-sm font-medium leading-6 text-gray-400">Host <span class="text-red-400">*</span></label>
 												<div class="mt-2">
-													<label for="smtp-host" class="text-sm font-medium text-gray-500">Host</label>
 													<input
 														id="smtp-host"
 														name="smtp-host"
 														type="text"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														value=""
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="smtp-port" class="mt-1 text-sm font-medium text-gray-500">Port</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="smtp-port" class="block text-sm font-medium leading-6 text-gray-400">Port <span class="text-red-400">*</span></label>
+												<div class="mt-2">
 													<input
 														id="smtp-port"
 														name="smtp-port"
 														type="number"
 														value="465"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="smtp-username" class="mt-1 text-sm font-medium text-gray-500">Username</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="smtp-username" class="block text-sm font-medium leading-6 text-gray-400"
+													>Username <span class="text-red-400">*</span></label
+												>
+												<div class="mt-2">
 													<input
 														id="smtp-username"
 														name="smtp-username"
 														type="text"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														value=""
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="smtp-password" class="mt-1 text-sm font-medium text-gray-500">Password</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="smtp-password" class="block text-sm font-medium leading-6 text-gray-400"
+													>Password <span class="text-red-400">*</span></label
+												>
+												<div class="mt-2">
 													<input
 														id="smtp-password"
 														name="smtp-password"
 														type="password"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														value=""
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<div class="flex items-center gap-x-3">
-														<input
-															checked
-															id="smtp-tls"
-															name="smtp-tls"
-															type="checkbox"
-															class="mt-2 block rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
-														/>
-														<label for="smtp-tls" class="mt-2 block text-sm font-medium leading-6 text-gray-400">Use TLS</label>
-													</div>
-													<p class="mt-1 text-sm leading-6 text-gray-500">
-														Enter your SMTP credentials to enable email sending functionality. Currently, email sending is only used for scenarios where a user
-														forgets their username. In such cases, the system will automatically send an email containing the forgotten username to the
-														registered email address.
-													</p>
+												</div>
+											</div>
+											<div class="sm:col-span-4 relative flex gap-x-3">
+												<div class="flex h-6 items-center">
+													<input
+														id="smtp-tls"
+														name="smtp-tls"
+														type="checkbox"
+														checked
+														class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600"
+													/>
+												</div>
+												<div class="text-sm leading-6">
+													<label for="smtp-tls" class="font-medium text-gray-400">Use TLS</label>
 												</div>
 											</div>
 										</div>
@@ -1003,253 +1037,391 @@
 
 						<div class="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-3">
 							<div class="px-4 sm:px-0">
-								<h2 class="text-base font-semibold leading-7 text-gray-400">API Settings</h2>
-								<p class="mt-1 text-sm leading-6 text-gray-500">Settings related to API endpoints.</p>
+								<h2 class="text-base font-semibold leading-7 text-gray-400">Monitoring</h2>
+								<p class="mt-1 text-sm leading-6 text-gray-500">Public statistics, Prometheus metrics and logs.</p>
 							</div>
-
 							<div class="bg-gray-800 shadow-xs ring-1 ring-gray-900/5 sm:rounded-xl md:col-span-2">
 								<div class="px-4 py-6 sm:p-8">
 									<div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
-										<fieldset class="sm:col-span-4">
-											<legend class="text-sm font-semibold leading-6 text-gray-400">Toggle API endpoints <span class="text-red-400">*</span></legend>
-											<p class="mt-1 text-sm leading-6 text-gray-500">
-												Some API endpoints are optional and primarily intended for
-												<a class="text-blue-400" href="https://passky.org/servers" target="_blank">statistics</a>.
-											</p>
-											<div class="mt-6 space-y-6">
-												<div class="relative flex gap-x-3">
-													<div class="flex h-6 items-center">
-														<input
-															checked
-															id="endpoint-getreport"
-															name="endpoint-getreport"
-															type="checkbox"
-															class="h-4 w-4 rounded-sm border-gray-300 text-indigo-600 focus:ring-indigo-600"
-														/>
-													</div>
-													<div class="text-sm leading-6">
-														<label for="endpoint-getreport" class="font-medium text-gray-400">Get Report API Endpoint</label>
-														<p class="text-gray-500">
-															Enables or disables the getReport API endpoint, which returns daily statistics on the number of new registrations. This data helps
-															track user growth and registration trends over time.
-														</p>
-													</div>
-												</div>
-												<div class="relative flex gap-x-3">
-													<div class="flex h-6 items-center">
-														<input
-															checked
-															id="endpoint-getstats"
-															name="endpoint-getstats"
-															type="checkbox"
-															class="h-4 w-4 rounded-sm border-gray-300 text-indigo-600 focus:ring-indigo-600"
-														/>
-													</div>
-													<div class="text-sm leading-6">
-														<label for="endpoint-getstats" class="font-medium text-gray-400">Get Stats API Endpoint</label>
-														<p class="text-gray-500">
-															Enables or disables the getStats API endpoint, which provides information on server resource consumption, including CPU, memory,
-															and disk usage. This endpoint helps monitor server performance and resource utilization.
-														</p>
-													</div>
-												</div>
-												<div class="relative flex gap-x-3">
-													<div class="flex h-6 items-center">
-														<input
-															checked
-															id="endpoint-getinfo"
-															name="endpoint-getinfo"
-															type="checkbox"
-															class="h-4 w-4 rounded-sm border-gray-300 text-indigo-600 focus:ring-indigo-600"
-														/>
-													</div>
-													<div class="text-sm leading-6">
-														<label for="endpoint-getinfo" class="font-medium text-gray-400">Get Info API Endpoint</label>
-														<p class="text-gray-500">
-															Enables or disables the getInfo API endpoint, which returns detailed project information, including the project version, total
-															number of accounts, storage capacity for accounts and passwords, server location, and hashing cost. This endpoint provides
-															comprehensive insights into the server's configuration and project status.
-														</p>
-													</div>
-												</div>
+										<div class="sm:col-span-4 relative flex gap-x-3">
+											<div class="flex h-6 items-center">
+												<input
+													id="reports-enabled"
+													name="reports-enabled"
+													type="checkbox"
+													class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600"
+												/>
 											</div>
-										</fieldset>
-										<fieldset class="sm:col-span-4">
-											<legend class="text-sm font-semibold leading-6 text-gray-400">Toggle Features <span class="text-red-400">*</span></legend>
-											<p class="mt-1 text-sm leading-6 text-gray-500">Toggle features related to API endpoints.</p>
-											<div class="mt-6 space-y-2">
-												<div class="relative flex gap-x-3">
-													<div class="flex h-6 items-center">
-														<input
-															checked
-															id="limiter-enabled"
-															name="limiter-enabled"
-															type="checkbox"
-															class="h-4 w-4 rounded-sm border-gray-300 text-indigo-600 focus:ring-indigo-600"
-														/>
-													</div>
-													<div class="text-sm leading-6">
-														<label for="limiter-enabled" class="font-medium text-gray-400">API Rate Limiter</label>
-														<p class="text-gray-500">
-															Enables or disables the API Rate Limiter, which helps mitigate brute force attacks by limiting the number of requests a user can
-															make in a specified time period. It is recommended to enable this feature to enhance the security and stability of your server.
-														</p>
-													</div>
-												</div>
-											</div>
-										</fieldset>
-										<div id="limiter-settings" class="sm:col-span-4 w-full p-4 bg-gray-700 rounded-md">
-											<div class="sm:col-span-4">
-												<label class="block text-sm font-medium leading-6 text-gray-400">API Rate Limiter Settings <span class="text-red-400">*</span></label>
+											<div class="text-sm leading-6">
+												<label for="reports-enabled" class="font-medium text-gray-400">Public usage report</label>
 												<p class="text-gray-500">
-													Configure the rate limiter for various API endpoints. Enter the rate limit <b>values in seconds</b>. A value of -1 means that no rate
-													limiting will be applied to the respective API endpoint. It is recommended to enable the rate limiter to enhance security and mitigate
-													brute force attacks.
+													Show daily sign ups and active users at <code>/?action=getReport</code>. Admins always see it in the admin panel.
 												</p>
+											</div>
+										</div>
+										<div class="sm:col-span-4 relative flex gap-x-3">
+											<div class="flex h-6 items-center">
+												<input
+													id="stats-enabled"
+													name="stats-enabled"
+													type="checkbox"
+													class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600"
+												/>
+											</div>
+											<div class="text-sm leading-6">
+												<label for="stats-enabled" class="font-medium text-gray-400">Public server statistics</label>
+												<p class="text-gray-500">Show CPU, memory and disk use at <code>/?action=getStats</code>. Admins always see it in the admin panel.</p>
+											</div>
+										</div>
+										<div class="sm:col-span-4 relative flex gap-x-3">
+											<div class="flex h-6 items-center">
+												<input
+													id="metrics-enabled"
+													name="metrics-enabled"
+													type="checkbox"
+													class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600"
+												/>
+											</div>
+											<div class="text-sm leading-6">
+												<label for="metrics-enabled" class="font-medium text-gray-400">Prometheus metrics</label>
+												<p class="text-gray-500">Serve metrics at <code>/metrics</code>.</p>
+											</div>
+										</div>
+										<div id="metrics-settings" class="hidden sm:col-span-4 w-full p-4 bg-gray-700 rounded-md space-y-6">
+											<div class="sm:col-span-4">
+												<label for="metrics-token" class="block text-sm font-medium leading-6 text-gray-400">Metrics token</label>
 												<div class="mt-2">
-													<label for="limiter-getInfo" class="text-sm font-medium text-gray-500">getInfo</label>
+													<input
+														id="metrics-token"
+														name="metrics-token"
+														type="password"
+														value=""
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+													/>
+													<p class="mt-1 text-sm leading-6 text-gray-500">When set, <code>/metrics</code> needs this token as a Bearer token.</p>
+												</div>
+											</div>
+										</div>
+										<div class="sm:col-span-4">
+											<label for="log-preset" class="block text-sm font-medium leading-6 text-gray-400">Log level <span class="text-red-400">*</span></label>
+											<div class="mt-2">
+												<select
+													id="log-preset"
+													name="log-preset"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+												>
+													<option value="minimal">Minimal</option>
+													<option value="standard" selected>Standard</option>
+													<option value="detailed">Detailed</option>
+													<option value="debug">Debug</option>
+												</select>
+											</div>
+										</div>
+										<div class="sm:col-span-4">
+											<label for="loki-url" class="block text-sm font-medium leading-6 text-gray-400">Grafana Loki URL</label>
+											<div class="mt-2">
+												<input
+													id="loki-url"
+													name="loki-url"
+													type="text"
+													value=""
+													placeholder="https://loki.example.com"
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+												/>
+												<p class="mt-1 text-sm leading-6 text-gray-500">Optional. Send logs to Grafana Loki.</p>
+											</div>
+										</div>
+										<div class="sm:col-span-4">
+											<label for="loki-username" class="block text-sm font-medium leading-6 text-gray-400">Grafana Loki username</label>
+											<div class="mt-2">
+												<input
+													id="loki-username"
+													name="loki-username"
+													type="text"
+													value=""
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+												/>
+											</div>
+										</div>
+										<div class="sm:col-span-4">
+											<label for="loki-password" class="block text-sm font-medium leading-6 text-gray-400">Grafana Loki password</label>
+											<div class="mt-2">
+												<input
+													id="loki-password"
+													name="loki-password"
+													type="password"
+													value=""
+													class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+												/>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="grid grid-cols-1 gap-x-8 gap-y-8 md:grid-cols-3">
+							<div class="px-4 sm:px-0">
+								<h2 class="text-base font-semibold leading-7 text-gray-400">Rate Limits</h2>
+								<p class="mt-1 text-sm leading-6 text-gray-500">
+									Brute force protection. Each value is the number of seconds one IP address has to wait between two requests of that kind. Use -1 for no limit.
+								</p>
+							</div>
+							<div class="bg-gray-800 shadow-xs ring-1 ring-gray-900/5 sm:rounded-xl md:col-span-2">
+								<div class="px-4 py-6 sm:p-8">
+									<div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6">
+										<div class="sm:col-span-4 relative flex gap-x-3">
+											<div class="flex h-6 items-center">
+												<input
+													id="limiter-enabled"
+													name="limiter-enabled"
+													type="checkbox"
+													checked
+													class="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-600"
+												/>
+											</div>
+											<div class="text-sm leading-6">
+												<label for="limiter-enabled" class="font-medium text-gray-400">Rate limits on</label>
+											</div>
+										</div>
+										<div id="limiter-settings" class="sm:col-span-4 w-full p-4 bg-gray-700 rounded-md space-y-6">
+											<div class="sm:col-span-4">
+												<label for="limiter-getInfo" class="block text-sm font-medium leading-6 text-gray-400">Server information</label>
+												<div class="mt-2">
 													<input
 														id="limiter-getInfo"
 														name="limiter-getInfo"
 														type="number"
 														value="-1"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="limiter-getStats" class="text-sm font-medium text-gray-500">getStats</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-getStats" class="block text-sm font-medium leading-6 text-gray-400">Server statistics</label>
+												<div class="mt-2">
 													<input
 														id="limiter-getStats"
 														name="limiter-getStats"
 														type="number"
 														value="-1"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="limiter-getReport" class="text-sm font-medium text-gray-500">getReport</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-getReport" class="block text-sm font-medium leading-6 text-gray-400">Usage report</label>
+												<div class="mt-2">
 													<input
 														id="limiter-getReport"
 														name="limiter-getReport"
 														type="number"
 														value="-1"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="limiter-getToken" class="text-sm font-medium text-gray-500">getToken</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-getToken" class="block text-sm font-medium leading-6 text-gray-400">Sign in</label>
+												<div class="mt-2">
 													<input
 														id="limiter-getToken"
 														name="limiter-getToken"
 														type="number"
 														value="3"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="limiter-getPasswords" class="text-sm font-medium text-gray-500">getPasswords</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-getKdf" class="block text-sm font-medium leading-6 text-gray-400">Key derivation settings</label>
+												<div class="mt-2">
+													<input
+														id="limiter-getKdf"
+														name="limiter-getKdf"
+														type="number"
+														value="1"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+													/>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-getPasswords" class="block text-sm font-medium leading-6 text-gray-400">Load the vault</label>
+												<div class="mt-2">
 													<input
 														id="limiter-getPasswords"
 														name="limiter-getPasswords"
 														type="number"
 														value="2"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="limiter-savePassword" class="text-sm font-medium text-gray-500">savePassword</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-savePassword" class="block text-sm font-medium leading-6 text-gray-400">Save an item</label>
+												<div class="mt-2">
 													<input
 														id="limiter-savePassword"
 														name="limiter-savePassword"
 														type="number"
 														value="2"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="limiter-editPassword" class="text-sm font-medium text-gray-500">editPassword</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-editPassword" class="block text-sm font-medium leading-6 text-gray-400">Edit an item</label>
+												<div class="mt-2">
 													<input
 														id="limiter-editPassword"
 														name="limiter-editPassword"
 														type="number"
 														value="2"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="limiter-deletePassword" class="text-sm font-medium text-gray-500">deletePassword</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-deletePassword" class="block text-sm font-medium leading-6 text-gray-400">Delete an item</label>
+												<div class="mt-2">
 													<input
 														id="limiter-deletePassword"
 														name="limiter-deletePassword"
 														type="number"
 														value="2"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="limiter-deletePasswords" class="text-sm font-medium text-gray-500">deletePasswords</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-deletePasswords" class="block text-sm font-medium leading-6 text-gray-400">Delete all items</label>
+												<div class="mt-2">
 													<input
 														id="limiter-deletePasswords"
 														name="limiter-deletePasswords"
 														type="number"
 														value="10"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="limiter-createAccount" class="text-sm font-medium text-gray-500">createAccount</label>
-													<input
-														id="limiter-createAccount"
-														name="limiter-createAccount"
-														type="number"
-														value="10"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
-													/>
-													<label for="limiter-deleteAccount" class="text-sm font-medium text-gray-500">deleteAccount</label>
-													<input
-														id="limiter-deleteAccount"
-														name="limiter-deleteAccount"
-														type="number"
-														value="10"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
-													/>
-													<label for="limiter-importPasswords" class="text-sm font-medium text-gray-500">importPasswords</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-importPasswords" class="block text-sm font-medium leading-6 text-gray-400">Import</label>
+												<div class="mt-2">
 													<input
 														id="limiter-importPasswords"
 														name="limiter-importPasswords"
 														type="number"
 														value="10"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="limiter-enable2fa" class="text-sm font-medium text-gray-500">enable2fa</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-createAccount" class="block text-sm font-medium leading-6 text-gray-400">Create an account</label>
+												<div class="mt-2">
 													<input
-														id="limiter-enable2fa"
-														name="limiter-enable2fa"
+														id="limiter-createAccount"
+														name="limiter-createAccount"
 														type="number"
 														value="10"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="limiter-disable2fa" class="text-sm font-medium text-gray-500">disable2fa</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-deleteAccount" class="block text-sm font-medium leading-6 text-gray-400">Delete an account</label>
+												<div class="mt-2">
 													<input
-														id="limiter-disable2fa"
-														name="limiter-disable2fa"
+														id="limiter-deleteAccount"
+														name="limiter-deleteAccount"
 														type="number"
 														value="10"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="limiter-addYubiKey" class="text-sm font-medium text-gray-500">addYubiKey</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-changeMasterPassword" class="block text-sm font-medium leading-6 text-gray-400">Change the master password</label>
+												<div class="mt-2">
 													<input
-														id="limiter-addYubiKey"
-														name="limiter-addYubiKey"
+														id="limiter-changeMasterPassword"
+														name="limiter-changeMasterPassword"
 														type="number"
 														value="10"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
-													<label for="limiter-removeYubiKey" class="text-sm font-medium text-gray-500">removeYubiKey</label>
-													<input
-														id="limiter-removeYubiKey"
-														name="limiter-removeYubiKey"
-														type="number"
-														value="10"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
-													/>
-													<label for="limiter-upgradeAccount" class="text-sm font-medium text-gray-500">upgradeAccount</label>
-													<input
-														id="limiter-upgradeAccount"
-														name="limiter-upgradeAccount"
-														type="number"
-														value="10"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
-													/>
-													<label for="limiter-forgotUsername" class="text-sm font-medium text-gray-500">forgotUsername</label>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-forgotUsername" class="block text-sm font-medium leading-6 text-gray-400">Forgot username</label>
+												<div class="mt-2">
 													<input
 														id="limiter-forgotUsername"
 														name="limiter-forgotUsername"
 														type="number"
 														value="60"
-														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-400 focus:outline-hidden sm:text-sm sm:leading-6"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+													/>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-enable2fa" class="block text-sm font-medium leading-6 text-gray-400">Turn on two factor</label>
+												<div class="mt-2">
+													<input
+														id="limiter-enable2fa"
+														name="limiter-enable2fa"
+														type="number"
+														value="10"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+													/>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-disable2fa" class="block text-sm font-medium leading-6 text-gray-400">Turn off two factor</label>
+												<div class="mt-2">
+													<input
+														id="limiter-disable2fa"
+														name="limiter-disable2fa"
+														type="number"
+														value="10"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+													/>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-addYubiKey" class="block text-sm font-medium leading-6 text-gray-400">Add a YubiKey</label>
+												<div class="mt-2">
+													<input
+														id="limiter-addYubiKey"
+														name="limiter-addYubiKey"
+														type="number"
+														value="10"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+													/>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-removeYubiKey" class="block text-sm font-medium leading-6 text-gray-400">Remove a YubiKey</label>
+												<div class="mt-2">
+													<input
+														id="limiter-removeYubiKey"
+														name="limiter-removeYubiKey"
+														type="number"
+														value="10"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
+													/>
+												</div>
+											</div>
+											<div class="sm:col-span-4">
+												<label for="limiter-upgradeAccount" class="block text-sm font-medium leading-6 text-gray-400">Redeem a license key</label>
+												<div class="mt-2">
+													<input
+														id="limiter-upgradeAccount"
+														name="limiter-upgradeAccount"
+														type="number"
+														value="10"
+														class="block w-full rounded-md border border-gray-700 px-3 py-2 bg-gray-800 text-gray-400 shadow-xs placeholder:text-gray-500 focus:outline-hidden sm:text-sm sm:leading-6"
 													/>
 												</div>
 											</div>
@@ -1258,6 +1430,7 @@
 								</div>
 							</div>
 						</div>
+
 						<div class="mt-8 flex justify-end">
 							<button
 								id="download-configuration-btn"
@@ -1338,7 +1511,6 @@
 			</div>
 		</footer>
 		<script src="js/default.js"></script>
-		<script src="js/qrcode.js"></script>
 		<script src="js/configurator.js" type="module"></script>
 		<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e00e10fc7e884244a2e287b72d487c29"}'></script>
 	</body>
