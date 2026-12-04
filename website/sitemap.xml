@@ -47,7 +47,12 @@
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://passky.org/PrivacyPolicy.pdf</loc>
+  <loc>https://passky.org/PrivacyPolicy</loc>
+  <changefreq>weekly</changefreq>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://passky.org/PrivacyPolicy-sl</loc>
   <changefreq>weekly</changefreq>
   <priority>0.80</priority>
 </url>
