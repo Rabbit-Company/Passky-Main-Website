@@ -42,11 +42,6 @@
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://passky.org/ToS.pdf</loc>
-  <changefreq>weekly</changefreq>
-  <priority>0.80</priority>
-</url>
-<url>
   <loc>https://passky.org/PrivacyPolicy</loc>
   <changefreq>weekly</changefreq>
   <priority>0.80</priority>
@@ -57,17 +52,32 @@
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://passky.org/GDPR.pdf</loc>
+  <loc>https://passky.org/TermsOfService</loc>
   <changefreq>weekly</changefreq>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://passky.org/CookiePolicy.pdf</loc>
+  <loc>https://passky.org/TermsOfService-sl</loc>
   <changefreq>weekly</changefreq>
   <priority>0.80</priority>
 </url>
 <url>
-  <loc>https://passky.org/DataProcessingAddendum.pdf</loc>
+  <loc>https://passky.org/CookiePolicy</loc>
+  <changefreq>weekly</changefreq>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://passky.org/CookiePolicy-sl</loc>
+  <changefreq>weekly</changefreq>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://passky.org/DataProcessingAddendum</loc>
+  <changefreq>weekly</changefreq>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://passky.org/DataProcessingAddendum-sl</loc>
   <changefreq>weekly</changefreq>
   <priority>0.80</priority>
 </url>
