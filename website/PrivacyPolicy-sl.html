@@ -148,9 +148,14 @@
 						<h4 class="mt-8 text-lg font-bold text-white">Tehnični podatki</h4>
 						<p class="mt-4">
 							Za zaščito storitve pred zlorabami strežnik z vašim naslovom IP omeji, koliko zahtev lahko pošlje en naslov. To poteka v pomnilniku in le kratek
-							čas. Vaša seja je vezana na zgoščeno vrednost naslova IP in vrednosti, ki se spremeni vsak dan, zato sam naslov IP ni shranjen. Dnevniki zahtev
-							uradnih strežnikov beležijo čas, naslov zahteve, rezultat in trajanje, ne pa vašega naslova IP ali brskalnika. Pravna podlaga je naš zakoniti
-							interes, da je storitev varna in dosegljiva (točka (f) člena 6(1) GDPR).
+							čas. Seje starega vmesnika API uporabljajo zgoščeno vrednost naslova IP skupaj z vrednostjo, ki se spremeni vsak dan. Seje vmesnika REST, izdane
+							pred to spremembo, niso bile vezane na naslov IP in potečejo v 12 urah. Nove seje REST so vezane na zgoščeno vrednost naslova IP, izračunano s
+							skrivnim ključem. Strežnik s sejo shrani to vrednost, ne pa samega naslova IP. Vrednost in seja sta povezani z vašim računom ter sta osebna
+							podatka. Shranimo tudi čas prijave in zadnje dejavnosti ter vrsto in različico odjemalca, ki ju sporoči aplikacija. Nove seje REST lahko
+							pregledate in prekličete v nastavitvah. Možnost preklica vseh sej prekliče tudi starejše seje. Zapisi aktivnih sej potečejo po 30 minutah brez
+							zahtev ali najpozneje 12 ur po prijavi. Zapis za iskanje žetona, ki vsebuje vaše uporabniško ime, lahko ostane do 12 ur po prijavi, tudi po
+							preklicu seje. Dnevniki zahtev uradnih strežnikov beležijo čas, naslov zahteve, rezultat in trajanje, ne pa vašega naslova IP ali brskalnika.
+							Pravna podlaga je naš zakoniti interes, da je storitev varna in dosegljiva (točka (f) člena 6(1) GDPR).
 						</p>
 						<h4 class="mt-8 text-lg font-bold text-white">Premium</h4>
 						<p class="mt-4">
@@ -216,7 +221,7 @@
 						<p class="mt-4">Passky ni namenjen otrokom, mlajšim od 15 let. Če ste mlajši, pred ustvarjanjem računa vprašajte starša ali skrbnika.</p>
 						<h3 class="mt-12 text-2xl font-extrabold text-white tracking-tight">Spremembe te politike</h3>
 						<p class="mt-4">Ko politiko spremenimo, novo različico objavimo na tej strani. Če so spremembe pomembne, vas o njih obvestimo tudi v aplikaciji.</p>
-						<p class="mt-4">Ta politika zasebnosti je bila nazadnje posodobljena 4. decembra 2026.</p>
+						<p class="mt-4">Ta politika zasebnosti je bila nazadnje posodobljena 8. decembra 2026.</p>
 					</div>
 				</div>
 			</div>

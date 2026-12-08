@@ -147,9 +147,15 @@
 						<h4 class="mt-8 text-lg font-bold text-white">Technical data</h4>
 						<p class="mt-4">
 							To protect the service against abuse, the server uses your IP address to limit how many requests one address can send. This happens in memory and
-							only for a short time. Your sign in session is tied to a hash of your IP address combined with a value that changes every day, so the IP address
-							itself is not stored. The request logs of the official servers record the time, the address of the request, the result and the duration, but not
-							your IP address or browser. The legal basis is our legitimate interest in keeping the service secure and available (Article 6(1)(f) GDPR).
+							only for a short time. Legacy API sessions use a hash of your IP address with a value that changes each day. REST sessions issued before this
+							change were not IP bound and expire within 12 hours. New REST sessions are tied to a keyed fingerprint of the IP address used to sign in. The
+							server stores the fingerprint with the session, not the IP address itself. The fingerprint and session are linked to your account and are personal
+							data. We also keep the session creation and last activity times, and the client type and version reported by your app, so you can review and
+							revoke new REST sessions in Settings. The option to revoke all sessions also ends older sessions. Live session records expire after 30 minutes
+							without requests or 12 hours after sign in, whichever comes first. A token lookup record containing your username may remain for up to 12 hours
+							after sign in, including when a session is revoked. The request logs of the official servers record the time, the address of the request, the
+							result and the duration, but not your IP address or browser. The legal basis is our legitimate interest in keeping the service secure and
+							available (Article 6(1)(f) GDPR).
 						</p>
 						<h4 class="mt-8 text-lg font-bold text-white">Premium</h4>
 						<p class="mt-4">
@@ -217,7 +223,7 @@
 						<p class="mt-4">
 							When we change this policy, we publish the new version on this page. If the changes are significant, we also let you know in the app.
 						</p>
-						<p class="mt-4">This privacy policy was last updated on 4 December 2026.</p>
+						<p class="mt-4">This privacy policy was last updated on 8 December 2026.</p>
 					</div>
 				</div>
 			</div>
