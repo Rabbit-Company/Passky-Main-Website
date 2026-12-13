@@ -125,21 +125,21 @@
 						<div class="relative z-0">
 							<div class="absolute inset-0 h-5/6 bg-gray-800 lg:h-2/3"></div>
 							<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-								<div class="relative lg:grid lg:grid-cols-7">
-									<div class="mx-auto max-w-md lg:mx-0 lg:max-w-none lg:col-start-1 lg:col-end-3 lg:row-start-2 lg:row-end-3">
-										<div class="h-full flex flex-col rounded-lg shadow-lg overflow-hidden lg:rounded-none lg:rounded-l-lg">
+								<div class="relative pricing-grid lg:grid lg:grid-cols-3">
+									<div class="mx-auto max-w-md lg:mx-0 lg:max-w-none">
+										<div class="h-full flex flex-col rounded-lg shadow-lg overflow-hidden">
 											<div class="flex-1 flex flex-col">
 												<div class="bg-gray-900 px-6 py-10">
 													<div>
-														<h3 class="text-center text-2xl font-medium text-gray-500" id="tier-hobby">Premium</h3>
+														<h3 class="text-center text-2xl font-semibold text-white" id="tier-hobby">Premium</h3>
 														<div class="mt-4 flex items-center justify-center">
-															<span class="px-3 flex items-start text-6xl tracking-tight text-gray-500">
+															<span class="px-3 flex items-start text-6xl lg:text-5xl xl:text-6xl tracking-tight text-white">
 																<span class="mt-2 mr-2 text-4xl font-medium">€</span>
 																<span class="font-extrabold">2</span>
 															</span>
-															<span class="text-xl font-medium text-gray-500"> per month</span>
+															<span class="text-xl font-medium text-gray-300"> per month</span>
 														</div>
-														<h4 class="text-center mt-2 font-medium text-sm text-gray-500">€24 billed annually</h4>
+														<h4 class="text-center mt-2 font-medium text-sm text-gray-400">€24 billed annually</h4>
 													</div>
 												</div>
 												<div class="flex-1 flex flex-col justify-between border-t-2 border-gray-800 p-6 bg-gray-900 sm:p-10 lg:p-6 xl:p-10">
@@ -157,7 +157,7 @@
 																	<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
 																</svg>
 															</div>
-															<p class="ml-3 text-base font-medium text-gray-500">Everything in Free</p>
+															<p class="ml-3 text-base font-medium text-gray-300">Everything in Free</p>
 														</li>
 														<li class="flex items-start">
 															<div class="flex-shrink-0">
@@ -172,7 +172,7 @@
 																	<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
 																</svg>
 															</div>
-															<p class="ml-3 text-base font-medium text-gray-500">Unlimited passwords</p>
+															<p class="ml-3 text-base font-medium text-gray-300">Unlimited passwords</p>
 														</li>
 														<li class="flex items-start">
 															<div class="flex-shrink-0">
@@ -187,7 +187,7 @@
 																	<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
 																</svg>
 															</div>
-															<p class="ml-3 text-base font-medium text-gray-500">Self-host option</p>
+															<p class="ml-3 text-base font-medium text-gray-300">Self-host option</p>
 														</li>
 													</ul>
 													<div class="mt-8">
@@ -196,19 +196,19 @@
 																<button
 																	type="button"
 																	data-passky-region="eu"
-																	class="cursor-pointer block w-full text-center rounded-lg border border-transparent bg-gray-800 px-4 py-3 text-base font-medium text-white hover:bg-gray-700"
+																	class="cursor-pointer block w-full text-center rounded-lg border border-transparent bg-gray-800 px-2 py-3 text-base lg:text-sm xl:text-base font-medium text-white hover:bg-gray-700"
 																>
 																	Buy for Europe
 																</button>
 																<button
 																	type="button"
 																	data-passky-region="us"
-																	class="cursor-pointer block w-full text-center rounded-lg border border-transparent bg-gray-800 px-4 py-3 text-base font-medium text-white hover:bg-gray-700"
+																	class="cursor-pointer block w-full text-center rounded-lg border border-transparent bg-gray-800 px-2 py-3 text-base lg:text-sm xl:text-base font-medium text-white hover:bg-gray-700"
 																>
 																	Buy for America
 																</button>
 															</div>
-															<p class="mt-3 text-center text-sm text-gray-500">
+															<p class="mt-3 text-center text-sm text-gray-400">
 																Pick the server your account is on. Europe keys work on eu.passky.org and America keys on us.passky.org.
 															</p>
 														</div>
@@ -217,8 +217,8 @@
 											</div>
 										</div>
 									</div>
-									<div class="mt-10 max-w-lg mx-auto lg:mt-0 lg:max-w-none lg:mx-0 lg:col-start-3 lg:col-end-6 lg:row-start-1 lg:row-end-4">
-										<div class="relative z-10 rounded-lg shadow-xl">
+									<div class="mt-10 max-w-md mx-auto lg:mt-0 lg:max-w-none lg:mx-0">
+										<div class="relative z-10 h-full flex flex-col rounded-lg shadow-xl">
 											<div class="pointer-events-none absolute inset-0 rounded-lg border-2 border-indigo-600" aria-hidden="true"></div>
 											<div class="absolute inset-x-0 top-0 transform translate-y-px">
 												<div class="flex justify-center transform -translate-y-1/2">
@@ -227,19 +227,20 @@
 													>
 												</div>
 											</div>
-											<div class="bg-gray-900 rounded-t-lg px-6 pt-12 pb-10">
+											<div class="bg-indigo-950 rounded-t-lg px-6 pt-12 pb-10">
 												<div>
-													<h3 class="text-center text-3xl font-semibold text-gray-400 sm:-mx-6" id="tier-growth">Free</h3>
+													<h3 class="text-center text-3xl font-semibold text-white" id="tier-growth">Free</h3>
 													<div class="mt-4 flex items-center justify-center">
-														<span class="px-3 flex items-start text-6xl tracking-tight text-gray-400 sm:text-6xl">
+														<span class="px-3 flex items-start text-6xl tracking-tight text-white">
 															<span class="mt-2 mr-2 text-4xl font-medium">€</span>
 															<span class="font-extrabold">0</span>
 														</span>
-														<span class="text-2xl font-medium text-gray-400"> per month</span>
+														<span class="text-xl font-medium text-gray-300"> per month</span>
 													</div>
+													<p class="text-center mt-2 font-medium text-sm text-indigo-400">No subscription required</p>
 												</div>
 											</div>
-											<div class="border-t-2 border-gray-800 rounded-b-lg pt-10 pb-8 px-6 bg-gray-900 sm:px-10 sm:py-10">
+											<div class="flex-1 flex flex-col justify-between border-t-2 border-gray-800 rounded-b-lg p-6 bg-gray-900 sm:p-10 lg:p-6 xl:p-10">
 												<ul role="list" class="space-y-4">
 													<li class="flex items-start">
 														<div class="flex-shrink-0">
@@ -254,7 +255,7 @@
 																<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
 															</svg>
 														</div>
-														<p class="ml-3 text-base font-medium text-gray-500">Every Passky feature</p>
+														<p class="ml-3 text-base font-medium text-gray-300">Every Passky feature</p>
 													</li>
 													<li class="flex items-start">
 														<div class="flex-shrink-0">
@@ -269,7 +270,7 @@
 																<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
 															</svg>
 														</div>
-														<p class="ml-3 text-base font-medium text-gray-500">Store up to 100 passwords</p>
+														<p class="ml-3 text-base font-medium text-gray-300">Store up to 100 passwords</p>
 													</li>
 													<li class="flex items-start">
 														<div class="flex-shrink-0">
@@ -284,7 +285,7 @@
 																<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
 															</svg>
 														</div>
-														<p class="ml-3 text-base font-medium text-gray-500">Authenticator apps, YubiKeys and security keys</p>
+														<p class="ml-3 text-base font-medium text-gray-300">Authenticator apps, YubiKeys and security keys</p>
 													</li>
 													<li class="flex items-start">
 														<div class="flex-shrink-0">
@@ -299,7 +300,7 @@
 																<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
 															</svg>
 														</div>
-														<p class="ml-3 text-base font-medium text-gray-500">Passkeys, autofill and verified sharing</p>
+														<p class="ml-3 text-base font-medium text-gray-300">Passkeys, autofill and verified sharing</p>
 													</li>
 													<li class="flex items-start">
 														<div class="flex-shrink-0">
@@ -314,7 +315,7 @@
 																<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
 															</svg>
 														</div>
-														<p class="ml-3 text-base font-medium text-gray-500">Self-host option</p>
+														<p class="ml-3 text-base font-medium text-gray-300">Self-host option</p>
 													</li>
 												</ul>
 												<div class="mt-10">
@@ -331,20 +332,20 @@
 											</div>
 										</div>
 									</div>
-									<div class="mt-10 mx-auto max-w-md lg:m-0 lg:max-w-none lg:col-start-6 lg:col-end-8 lg:row-start-2 lg:row-end-3">
-										<div class="h-full flex flex-col rounded-lg shadow-lg overflow-hidden lg:rounded-none lg:rounded-r-lg">
+									<div class="mt-10 mx-auto max-w-md lg:mt-0 lg:mx-0 lg:max-w-none">
+										<div class="h-full flex flex-col rounded-lg shadow-lg overflow-hidden">
 											<div class="flex-1 flex flex-col">
 												<div class="bg-gray-900 px-6 py-10">
 													<div>
-														<h3 class="text-center text-2xl font-medium text-gray-500" id="tier-scale">Bulk</h3>
+														<h3 class="text-center text-2xl font-semibold text-white" id="tier-scale">Bulk</h3>
 														<div class="mt-4 flex items-center justify-center">
-															<span class="px-3 flex items-start text-6xl tracking-tight text-gray-500">
+															<span class="px-3 flex items-start text-6xl lg:text-5xl xl:text-6xl tracking-tight text-white">
 																<span class="mt-2 mr-2 text-4xl font-medium">€</span>
 																<span class="font-extrabold">1.60</span>
 															</span>
-															<span class="text-xl font-medium text-gray-500"> per month</span>
+															<span class="text-xl font-medium text-gray-300"> per month</span>
 														</div>
-														<h4 class="text-center mt-2 font-medium text-sm text-gray-500">Buy in bulk get 20% off</h4>
+														<h4 class="text-center mt-2 font-medium text-sm text-gray-400">Buy in bulk get 20% off</h4>
 													</div>
 												</div>
 												<div class="flex-1 flex flex-col justify-between border-t-2 border-gray-800 p-6 bg-gray-900 sm:p-10 lg:p-6 xl:p-10">
@@ -362,7 +363,7 @@
 																	<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
 																</svg>
 															</div>
-															<p class="ml-3 text-base font-medium text-gray-500">Everything in Premium</p>
+															<p class="ml-3 text-base font-medium text-gray-300">Everything in Premium</p>
 														</li>
 														<li class="flex items-start">
 															<div class="flex-shrink-0">
@@ -377,7 +378,7 @@
 																	<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
 																</svg>
 															</div>
-															<p class="ml-3 text-base font-medium text-gray-500">Buy at least 5 license keys</p>
+															<p class="ml-3 text-base font-medium text-gray-300">Buy at least 5 license keys</p>
 														</li>
 														<li class="flex items-start">
 															<div class="flex-shrink-0">
@@ -392,7 +393,7 @@
 																	<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
 																</svg>
 															</div>
-															<p class="ml-3 text-base font-medium text-gray-500">Self-host option</p>
+															<p class="ml-3 text-base font-medium text-gray-300">Self-host option</p>
 														</li>
 													</ul>
 													<div class="mt-8">
@@ -402,7 +403,7 @@
 																	type="button"
 																	data-passky-region="eu"
 																	data-passky-quantity="5"
-																	class="cursor-pointer block w-full text-center rounded-lg border border-transparent bg-gray-800 px-4 py-3 text-base font-medium text-white hover:bg-gray-700"
+																	class="cursor-pointer block w-full text-center rounded-lg border border-transparent bg-gray-800 px-2 py-3 text-base lg:text-sm xl:text-base font-medium text-white hover:bg-gray-700"
 																>
 																	Buy for Europe
 																</button>
@@ -410,12 +411,12 @@
 																	type="button"
 																	data-passky-region="us"
 																	data-passky-quantity="5"
-																	class="cursor-pointer block w-full text-center rounded-lg border border-transparent bg-gray-800 px-4 py-3 text-base font-medium text-white hover:bg-gray-700"
+																	class="cursor-pointer block w-full text-center rounded-lg border border-transparent bg-gray-800 px-2 py-3 text-base lg:text-sm xl:text-base font-medium text-white hover:bg-gray-700"
 																>
 																	Buy for America
 																</button>
 															</div>
-															<p class="mt-3 text-center text-sm text-gray-500">
+															<p class="mt-3 text-center text-sm text-gray-400">
 																Pick the server your account is on. Europe keys work on eu.passky.org and America keys on us.passky.org.
 															</p>
 														</div>

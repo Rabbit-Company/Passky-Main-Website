@@ -109,27 +109,29 @@
 		</nav>
 
 		<main>
-			<section id="sync">
+			<section id="sync" class="download-hero">
 				<div class="pt-10 bg-gray-800 sm:pt-16 lg:pt-8 lg:pb-14 lg:overflow-hidden">
 					<div class="mx-auto max-w-7xl lg:px-8">
 						<div class="lg:grid lg:grid-cols-2 lg:gap-8">
 							<div class="mx-auto max-w-md px-4 sm:max-w-2xl sm:px-6 sm:text-center lg:px-0 lg:text-left lg:flex lg:items-center">
 								<div class="lg:py-24">
 									<h1 class="mt-4 text-2xl tracking-tight font-extrabold text-white sm:mt-5 sm:text-4xl lg:mt-4 xl:text-4xl">
-										<span class="block">Install and Sync All of Your Devices</span>
+										<span class="block">Passky on every device</span>
 									</h1>
 									<p class="mt-3 text-base text-gray-300 sm:mt-5 sm:text-xl lg:text-lg xl:text-xl">
-										Secure cloud synchronization allows you to retrieve your confidential data from any location and on any device.
+										Install the app, add a browser extension, or open your vault on the web. Your passwords stay in sync across devices.
 									</p>
+									<nav class="download-shortcuts" aria-label="Choose a platform">
+										<a href="#desktop-download">Desktop</a>
+										<a href="#browser-download">Extensions</a>
+										<a href="#mobile-download">Android</a>
+										<a href="#web-download">Web vault</a>
+									</nav>
 								</div>
 							</div>
-							<div class="mt-12 -mb-16 sm:-mb-48 lg:m-0 lg:relative">
+							<div class="download-hero-visual mt-12 -mb-16 sm:-mb-48 lg:m-0 lg:relative">
 								<div class="mx-auto max-w-md px-4 sm:max-w-2xl sm:px-6 lg:max-w-none lg:px-0">
-									<img
-										class="rounded-lg w-full lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-auto lg:max-w-none"
-										src="images/connected_world.svg"
-										alt="Connected World"
-									/>
+									<img class="rounded-lg w-full lg:absolute lg:inset-y-0 lg:left-0 lg:h-full lg:w-auto lg:max-w-none" src="images/connected_world.svg" alt="" />
 								</div>
 							</div>
 						</div>
@@ -138,21 +140,23 @@
 			</section>
 			<section id="download">
 				<div class="relative bg-gray-900 pt-16 pb-32 overflow-hidden">
-					<div class="relative">
+					<div id="desktop-download" class="relative download-section download-desktop">
 						<div class="lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:grid-flow-col-dense lg:gap-24">
 							<div class="px-4 max-w-xl mx-auto sm:px-6 lg:py-0 lg:max-w-none lg:mx-0 lg:px-0">
 								<div>
 									<div class="mt-6">
 										<h2 class="text-3xl font-extrabold tracking-tight text-white">Desktop</h2>
-										<p class="mt-4 text-lg text-gray-500">Access Passky on Windows, macOS, and Linux desktops.</p>
+										<p class="download-description mt-4 text-lg text-gray-500">Access Passky on Windows, macOS, and Linux desktops.</p>
 									</div>
 								</div>
 							</div>
-							<div class="mt-12 sm:mt-16 lg:mt-0">
+							<div class="download-options mt-12 sm:mt-16 lg:mt-0">
 								<div class="p-4 max-w-xl mx-auto lg:px-0 lg:m-0 lg:relative lg:h-full">
 									<div class="w-full rounded-xl lg:left-0 lg:h-full lg:max-w-none">
-										<div class="grid grid-cols-1 gap-3 sm:grid-cols-1">
-											<div class="relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800">
+										<div class="download-grid grid grid-cols-1 gap-3 sm:grid-cols-1">
+											<div
+												class="download-card relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800"
+											>
 												<div class="flex-shrink-0">
 													<img class="h-20 w-20" src="images/icons/windows.svg" alt="Windows" />
 												</div>
@@ -179,7 +183,9 @@
 													</p>
 												</div>
 											</div>
-											<div class="relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800">
+											<div
+												class="download-card relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800"
+											>
 												<div class="flex-shrink-0">
 													<img class="h-20 w-20" src="images/icons/apple.svg" alt="Apple" />
 												</div>
@@ -193,36 +199,26 @@
 													</a>
 												</div>
 											</div>
-											<div class="relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800">
+											<div
+												class="download-card relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800"
+											>
 												<div class="flex-shrink-0">
 													<img class="h-20 w-20" src="images/icons/linux.svg" alt="Linux" />
 												</div>
 												<div class="w-full flex-1">
 													<a href="https://flathub.org/apps/com.rabbit_company.passky" target="_blank" class="focus:outline-none">
 														<p class="text-lg font-medium text-indigo-400">Linux</p>
-														<p class="truncate text-md text-gray-500">Flathub, Snap Store or a package for your distribution</p>
+														<p class="truncate text-md text-gray-500">Install from Flathub</p>
 													</a>
-													<p class="mt-1 flex flex-wrap gap-x-2 text-sm text-gray-600">
-														<a href="https://flathub.org/apps/com.rabbit_company.passky" class="text-sm text-gray-400 hover:text-indigo-300">Flathub</a>
-														<span>|</span> <a href="https://snapcraft.io/passky" class="text-sm text-gray-400 hover:text-indigo-300">Snap</a> <span>|</span>
-														<a
-															href="https://github.com/Rabbit-Company/Passky-Client/releases/download/v10.6.0/Passky_10.6.0_amd64.AppImage"
-															class="text-sm text-gray-400 hover:text-indigo-300"
-															>AppImage</a
-														>
-														<span>|</span>
-														<a
-															href="https://github.com/Rabbit-Company/Passky-Client/releases/download/v10.6.0/Passky_10.6.0_amd64.deb"
-															class="text-sm text-gray-400 hover:text-indigo-300"
-															>deb</a
-														>
-														<span>|</span>
-														<a
-															href="https://github.com/Rabbit-Company/Passky-Client/releases/download/v10.6.0/Passky-10.6.0-1.x86_64.rpm"
-															class="text-sm text-gray-400 hover:text-indigo-300"
-															>rpm</a
-														>
-													</p>
+													<details class="download-linux-options">
+														<summary>Other Linux options</summary>
+														<div>
+															<a href="https://snapcraft.io/passky">Snap</a>
+															<a href="https://github.com/Rabbit-Company/Passky-Client/releases/download/v10.6.0/Passky_10.6.0_amd64.AppImage">AppImage</a>
+															<a href="https://github.com/Rabbit-Company/Passky-Client/releases/download/v10.6.0/Passky_10.6.0_amd64.deb">DEB</a>
+															<a href="https://github.com/Rabbit-Company/Passky-Client/releases/download/v10.6.0/Passky-10.6.0-1.x86_64.rpm">RPM</a>
+														</div>
+													</details>
 												</div>
 											</div>
 										</div>
@@ -231,23 +227,25 @@
 							</div>
 						</div>
 					</div>
-					<div class="relative mt-32">
+					<div id="browser-download" class="relative mt-32 download-section download-browser">
 						<div class="lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:grid-flow-col-dense lg:gap-24">
 							<div class="px-4 max-w-xl mx-auto sm:px-6 lg:py-0 lg:max-w-none lg:mx-0 lg:px-0">
 								<div>
 									<div class="mt-6">
-										<h2 class="text-3xl font-extrabold tracking-tight text-white">Web Browser</h2>
-										<p class="mt-4 text-lg text-gray-500">
+										<h2 class="text-3xl font-extrabold tracking-tight text-white">Browser extensions</h2>
+										<p class="download-description mt-4 text-lg text-gray-500">
 											Integrate Passky directly into your favorite browser with browser extensions for a seamless browsing experience.
 										</p>
 									</div>
 								</div>
 							</div>
-							<div class="mt-12 sm:mt-16 lg:mt-0">
+							<div class="download-options mt-12 sm:mt-16 lg:mt-0">
 								<div class="p-4 max-w-xl mx-auto lg:px-0 lg:m-0 lg:relative lg:h-full">
 									<div class="w-full rounded-xl lg:left-0 lg:h-full lg:max-w-none">
-										<div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-											<div class="relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800">
+										<div class="download-grid grid grid-cols-1 gap-3 sm:grid-cols-2">
+											<div
+												class="download-card relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800"
+											>
 												<div class="flex-shrink-0">
 													<img class="h-20 w-20" src="images/icons/chrome.svg" alt="Chrome" />
 												</div>
@@ -262,7 +260,7 @@
 												</div>
 											</div>
 											<!--
-										<div class="relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800">
+										<div class="download-card relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800">
 											<div class="flex-shrink-0">
 												<img class="h-20 w-20" src="images/icons/safari.svg" alt="Safari">
 											</div>
@@ -273,7 +271,9 @@
 											</div>
 										</div>
 										-->
-											<div class="relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800">
+											<div
+												class="download-card relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800"
+											>
 												<div class="flex-shrink-0">
 													<img class="h-20 w-20" src="images/icons/firefox.svg" alt="Firefox" />
 												</div>
@@ -283,7 +283,9 @@
 													</a>
 												</div>
 											</div>
-											<div class="relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800">
+											<div
+												class="download-card relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800"
+											>
 												<div class="flex-shrink-0">
 													<img class="h-20 w-20" src="images/icons/vivaldi.svg" alt="Vivaldi" />
 												</div>
@@ -297,7 +299,9 @@
 													</a>
 												</div>
 											</div>
-											<div class="relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800">
+											<div
+												class="download-card relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800"
+											>
 												<div class="flex-shrink-0">
 													<img class="h-20 w-20" src="images/icons/opera.svg" alt="Opera" />
 												</div>
@@ -311,7 +315,9 @@
 													</a>
 												</div>
 											</div>
-											<div class="relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800">
+											<div
+												class="download-card relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800"
+											>
 												<div class="flex-shrink-0">
 													<img class="h-20 w-20" src="images/icons/brave.svg" alt="Brave" />
 												</div>
@@ -325,7 +331,9 @@
 													</a>
 												</div>
 											</div>
-											<div class="relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800">
+											<div
+												class="download-card relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800"
+											>
 												<div class="flex-shrink-0">
 													<img class="h-20 w-20" src="images/icons/edge.svg" alt="Edge" />
 												</div>
@@ -339,7 +347,9 @@
 													</a>
 												</div>
 											</div>
-											<div class="relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800">
+											<div
+												class="download-card relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800"
+											>
 												<div class="flex-shrink-0">
 													<img class="h-20 w-20" src="images/icons/tor.svg" alt="Tor" />
 												</div>
@@ -355,25 +365,28 @@
 							</div>
 						</div>
 					</div>
-					<div class="relative mt-32">
+					<div id="mobile-download" class="relative mt-32 download-section download-mobile">
 						<div class="lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:grid-flow-col-dense lg:gap-24">
 							<div class="px-4 max-w-xl mx-auto sm:px-6 lg:py-0 lg:max-w-none lg:mx-0 lg:px-0">
 								<div>
 									<div class="mt-6">
-										<h2 class="text-3xl font-extrabold tracking-tight text-white">Mobile</h2>
-										<p class="mt-4 text-lg text-gray-500">
+										<h2 class="text-3xl font-extrabold tracking-tight text-white">Android</h2>
+										<p class="download-description mt-4 text-lg text-gray-500">
 											Take your vault with you on your phone or tablet, with autofill and passkeys in your apps and browsers.
 										</p>
 									</div>
 								</div>
 							</div>
-							<div class="mt-12 sm:mt-16 lg:mt-0">
+							<div class="download-options mt-12 sm:mt-16 lg:mt-0">
 								<div class="p-4 max-w-xl mx-auto lg:px-0 lg:m-0 lg:relative lg:h-full">
 									<div class="w-full rounded-xl lg:left-0 lg:h-full lg:max-w-none">
-										<div class="grid grid-cols-1 gap-3 sm:grid-cols-1">
-											<div class="relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800">
-												<div class="flex-shrink-0">
-													<img class="h-40 w-40 rounded-md" src="images/icons/android.svg" alt="Android" />
+										<div class="download-grid grid grid-cols-1 gap-3 sm:grid-cols-1">
+											<div
+												class="download-card download-qr-card relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800"
+											>
+												<div class="flex-shrink-0 download-qr">
+													<img src="images/icons/android.svg" alt="QR code to get Passky on Google Play" />
+													<span>Scan for Google Play</span>
 												</div>
 												<div class="w-full flex-1">
 													<a href="https://play.google.com/store/apps/details?id=org.passky.app" target="_blank" class="focus:outline-none">
@@ -399,23 +412,25 @@
 							</div>
 						</div>
 					</div>
-					<div class="relative mt-32">
+					<div id="web-download" class="relative mt-32 download-section download-web">
 						<div class="lg:mx-auto lg:max-w-7xl lg:px-8 lg:grid lg:grid-cols-2 lg:grid-flow-col-dense lg:gap-24">
 							<div class="px-4 max-w-xl mx-auto sm:px-6 lg:py-0 lg:max-w-none lg:mx-0 lg:px-0">
 								<div>
 									<div class="mt-6">
-										<h2 class="text-3xl font-extrabold tracking-tight text-white">Web</h2>
-										<p class="mt-4 text-lg text-gray-500">
+										<h2 class="text-3xl font-extrabold tracking-tight text-white">Web vault</h2>
+										<p class="download-description mt-4 text-lg text-gray-500">
 											Stuck without any of your devices? Using a friend's computer? Access your password manager from any web browser with the Passky web vault.
 										</p>
 									</div>
 								</div>
 							</div>
-							<div class="mt-12 sm:mt-16 lg:mt-0">
+							<div class="download-options mt-12 sm:mt-16 lg:mt-0">
 								<div class="p-4 max-w-xl mx-auto lg:px-0 lg:m-0 lg:relative lg:h-full">
 									<div class="w-full rounded-xl lg:left-0 lg:h-full lg:max-w-none">
-										<div class="grid grid-cols-1 gap-3 sm:grid-cols-1">
-											<div class="relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800">
+										<div class="download-grid grid grid-cols-1 gap-3 sm:grid-cols-1">
+											<div
+												class="download-card relative flex items-center space-x-3 rounded-lg border border-gray-700 bg-gray-800 px-6 py-5 shadow-xs hover:bg-gray-800"
+											>
 												<div class="flex-shrink-0">
 													<img class="h-20 w-20 rounded-md" src="images/logo.png" alt="Passky Web" />
 												</div>

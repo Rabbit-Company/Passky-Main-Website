@@ -32,3 +32,262 @@ input::-webkit-inner-spin-button {
 input[type="number"] {
 	-moz-appearance: textfield;
 }
+
+@media (min-width: 64rem) {
+	.pricing-grid {
+		gap: 1.5rem;
+	}
+}
+
+.download-hero h1 {
+	font-size: clamp(2rem, 4vw, 3rem);
+	line-height: 1.12;
+}
+
+.download-shortcuts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin-top: 1.75rem;
+}
+
+.download-shortcuts a {
+	border: 1px solid #6366f1;
+	border-radius: 9999px;
+	padding: 0.625rem 1rem;
+	background: #312e81;
+	color: #fff;
+	font-size: 0.875rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.download-shortcuts a:hover,
+.download-shortcuts a:focus-visible {
+	background: #4338ca;
+}
+
+#download > div {
+	padding-bottom: 5rem;
+}
+
+.download-section {
+	scroll-margin-top: 2rem;
+}
+
+.download-section + .download-section {
+	margin-top: 4.5rem;
+}
+
+.download-section .download-description {
+	max-width: 65ch;
+	margin-top: 0.5rem;
+	color: #cbd5e1;
+}
+
+.download-section .download-options {
+	margin-top: 1.75rem;
+}
+
+.download-grid {
+	gap: 0.875rem;
+}
+
+.download-card {
+	min-width: 0;
+	height: 100%;
+	border-radius: 0.875rem;
+	background: #1f2937;
+	transition:
+		background-color 150ms ease,
+		border-color 150ms ease,
+		transform 150ms ease;
+}
+
+.download-card:hover {
+	transform: translateY(-2px);
+	border-color: #818cf8;
+	background: #263345;
+}
+
+.download-card:focus-within {
+	outline: 2px solid #818cf8;
+	outline-offset: 2px;
+}
+
+.download-card > .flex-shrink-0 img {
+	width: 3.5rem;
+	height: 3.5rem;
+	object-fit: contain;
+}
+
+.download-card > .w-full {
+	min-width: 0;
+}
+
+.download-card > .w-full > a::after {
+	position: absolute;
+	inset: 0;
+	content: "";
+}
+
+.download-card > .w-full > a > p:first-child {
+	color: #c7d2fe;
+	font-weight: 600;
+}
+
+.download-card .truncate {
+	overflow: visible;
+	color: #cbd5e1;
+	white-space: normal;
+	text-overflow: clip;
+}
+
+.download-card > .w-full > p {
+	position: relative;
+	z-index: 1;
+	color: #9ca3af;
+}
+
+.download-card > .w-full > p a {
+	color: #e5e7eb;
+}
+
+.download-card > .w-full > p a:hover {
+	color: #c7d2fe;
+}
+
+.download-linux-options {
+	position: relative;
+	z-index: 1;
+	margin-top: 0.5rem;
+	font-size: 0.875rem;
+}
+
+.download-linux-options summary {
+	width: fit-content;
+	color: #c7d2fe;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.download-linux-options > div {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 0.75rem;
+}
+
+.download-linux-options a {
+	border: 1px solid #4b5563;
+	border-radius: 0.5rem;
+	padding: 0.375rem 0.625rem;
+	color: #e5e7eb;
+	text-decoration: none;
+}
+
+.download-linux-options a:hover,
+.download-linux-options a:focus-visible {
+	border-color: #818cf8;
+	color: #fff;
+}
+
+.download-qr-card > .download-qr img {
+	width: 205px;
+	height: 205px;
+	max-width: none;
+}
+
+.download-qr span {
+	display: block;
+	margin-top: 0.5rem;
+	color: #cbd5e1;
+	font-size: 0.75rem;
+	text-align: center;
+}
+
+@media (max-width: 63.999rem) {
+	.download-hero-visual {
+		margin-bottom: 0;
+		padding-bottom: 2rem;
+	}
+}
+
+@media (max-width: 39.999rem) {
+	.download-qr-card {
+		align-items: center;
+		flex-direction: column;
+	}
+
+	.download-qr-card > .w-full {
+		margin-inline: 0;
+		margin-top: 1rem;
+	}
+
+	.download-browser .download-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.download-browser .download-card {
+		align-items: flex-start;
+		flex-direction: column;
+		padding: 1rem;
+	}
+
+	.download-browser .download-card > .w-full {
+		margin-inline: 0;
+	}
+
+	.download-browser .download-card > .flex-shrink-0 img {
+		width: 2.5rem;
+		height: 2.5rem;
+	}
+}
+
+@media (min-width: 40rem) {
+	.download-desktop .download-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 64rem) {
+	.download-hero-visual img {
+		top: 50%;
+		bottom: auto;
+		width: 100%;
+		height: auto;
+		max-width: 100%;
+		transform: translateY(-50%);
+	}
+
+	.download-section > div {
+		display: block;
+	}
+
+	.download-options > div {
+		max-width: none;
+	}
+
+	.download-desktop .download-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.download-browser .download-grid {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.download-mobile .download-grid,
+	.download-web .download-grid {
+		max-width: 36rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.download-card {
+		transition: none;
+	}
+
+	.download-card:hover {
+		transform: none;
+	}
+}
