@@ -104,305 +104,131 @@
 			</div>
 		</nav>
 		<main>
-			<section id="selfhosting">
+			<section id="selfhosting" class="servers-hero">
 				<div class="bg-gray-800">
 					<div class="max-w-7xl mx-auto py-12 px-4 sm:py-16 sm:px-6 lg:px-8">
-						<h2 class="text-center mb-6 text-3xl font-extrabold text-white sm:text-4xl">Host your own</h2>
-						<p class="text-gray-300 text-center">
-							While we welcome anyone to our free instances, we actively encourage self-hosting of
-							<a class="text-blue-400" href="https://github.com/Rabbit-Company/Passky-Server" target="_blank">Passky Server</a>.
-						</p>
+						<p class="servers-eyebrow">Passky Servers</p>
+						<h1>Choose where your vault lives</h1>
+						<p class="servers-hero-copy">Use a public Passky server in Europe or America, or run Passky Server on your own hardware.</p>
+						<div class="servers-hero-actions">
+							<a href="#servers">Explore public servers</a>
+							<a href="https://github.com/Rabbit-Company/Passky-Server" target="_blank">Host your own server</a>
+						</div>
 					</div>
 				</div>
 			</section>
 			<section id="servers">
 				<div class="bg-gray-900">
 					<div class="max-w-7xl mx-auto py-12 px-4 sm:py-16 sm:px-6 lg:px-8">
-						<h2 class="text-center mb-6 text-3xl font-extrabold text-white sm:text-4xl">Public Servers</h2>
-						<div class="max-w-3xl mx-auto">
-							<div class="flex flex-col">
-								<div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
-									<div class="py-2 align-middle inline-block min-w-full">
-										<div class="shadow-sm overflow-hidden border-b border-gray-800 sm:rounded-lg">
-											<table class="min-w-full divide-y divide-gray-800">
-												<thead class="bg-gray-800">
-													<tr>
-														<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-														<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Accounts</th>
-														<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Passwords</th>
-														<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Version</th>
-														<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Latency</th>
-														<th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-													</tr>
-												</thead>
-												<tbody id="public-servers-table" class="bg-gray-700 divide-y divide-gray-800"></tbody>
-											</table>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
+						<h2 class="text-center text-3xl font-extrabold text-white sm:text-4xl">Public servers</h2>
+						<p class="servers-section-copy">Live details for the official Europe and America servers.</p>
+						<div id="public-servers-list" class="public-servers-grid"></div>
 					</div>
 				</div>
 			</section>
-			<section id="stats">
-				<div class="bg-gray-800">
-					<div class="max-w-7xl mx-auto py-12 px-4 sm:py-16 sm:px-6 lg:px-8">
-						<h2 class="text-center mb-6 text-3xl font-extrabold text-white sm:text-4xl">Server Stats</h2>
-						<div class="max-w-3xl mx-auto">
-							<div class="flex flex-col">
-								<div class="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
-									<div class="py-2 align-middle inline-block min-w-full">
-										<div class="overflow-hidden sm:rounded-lg">
-											<div>
-												<div class="mt-1 flex rounded-md shadow-xs">
-													<div class="relative flex items-stretch flex-grow focus-within:z-10">
-														<div class="mt-1 flex rounded-md shadow-xs">
-															<span class="inline-flex items-center px-3 rounded-l-md border border-r-0 border-gray-700 bg-gray-800 text-gray-400 sm:text-sm">
-																https://
-															</span>
-															<input
-																type="text"
-																name="server"
-																id="server"
-																class="flex-1 min-w-0 block w-full px-3 py-2 rounded-none sm:text-sm border border-r-0 border-gray-700 bg-gray-800 text-gray-400 focus:outline-none"
-																spellcheck="false"
-																autocomplete="off"
-																placeholder="domain.com"
-															/>
-															<button
-																id="server-stats-btn"
-																type="button"
-																class="-ml-px relative inline-flex items-center space-x-2 px-4 py-2 border border-gray-700 text-sm font-medium rounded-r-md text-gray-400 bg-gray-800 hover:bg-gray-600 focus:outline-none"
-															>
-																<svg
-																	class="h-5 w-5 text-gray-400"
-																	xmlns="http://www.w3.org/2000/svg"
-																	viewBox="0 0 24 24"
-																	stroke="currentColor"
-																	fill="none"
-																	aria-hidden="true"
-																	stroke-linecap="round"
-																	stroke-linejoin="round"
-																>
-																	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
-																	<circle cx="10" cy="10" r="7" />
-																	<line x1="21" y1="21" x2="15" y2="15" />
-																</svg>
-															</button>
-														</div>
-													</div>
-												</div>
-											</div>
-											<div>
-												<dl class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-													<div class="relative bg-gray-900 pt-5 px-4 pb-12 sm:pt-6 sm:px-6 shadow-sm rounded-lg overflow-hidden">
-														<dt>
-															<div class="absolute rounded-md p-3">
-																<svg
-																	class="h-6 w-6 text-gray-500"
-																	xmlns="http://www.w3.org/2000/svg"
-																	fill="none"
-																	stroke-width="1.5"
-																	viewBox="0 0 24 24"
-																	stroke="currentColor"
-																	aria-hidden="true"
-																>
-																	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
-																	<rect x="5" y="5" width="14" height="14" rx="1" />
-																	<path d="M9 9h6v6h-6z" />
-																	<path d="M3 10h2" />
-																	<path d="M3 14h2" />
-																	<path d="M10 3v2" />
-																	<path d="M14 3v2" />
-																	<path d="M21 10h-2" />
-																	<path d="M21 14h-2" />
-																	<path d="M14 21v-2" />
-																	<path d="M10 21v-2" />
-																</svg>
-															</div>
-															<p class="ml-16 text-sm font-medium text-gray-500 truncate">CPU Usage</p>
-														</dt>
-														<dd class="ml-16 flex items-baseline">
-															<p id="stats-cpu-text" class="text-2xl font-semibold text-gray-500">0%</p>
-															<div class="absolute bottom-0 inset-x-0 bg-gray-900 px-4 pb-4 sm:px-6">
-																<div class="w-full bg-gray-800 rounded-full">
-																	<div
-																		id="stats-cpu-bar"
-																		class="bg-blue-600 text-xs font-medium text-blue-100 text-center h-2 leading-none rounded-full w-0"
-																	></div>
-																</div>
-															</div>
-														</dd>
-													</div>
-													<div class="relative bg-gray-900 pt-5 px-4 pb-12 sm:pt-6 sm:px-6 shadow-sm rounded-lg overflow-hidden">
-														<dt>
-															<div class="absolute rounded-md p-3">
-																<svg
-																	class="h-6 w-6 text-gray-500"
-																	xmlns="http://www.w3.org/2000/svg"
-																	fill="none"
-																	stroke-width="1.5"
-																	viewBox="0 0 24 24"
-																	stroke="currentColor"
-																	aria-hidden="true"
-																>
-																	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
-																	<path d="M10 3.2a9 9 0 1 0 10.8 10.8a1 1 0 0 0 -1 -1h-3.8a4.1 4.1 0 1 1 -5 -5v-4a0.9 .9 0 0 0 -1 -.8" />
-																	<path d="M15 3.5a9 9 0 0 1 5.5 5.5h-4.5a9 9 0 0 0 -1 -1v-4.5" />
-																</svg>
-															</div>
-															<p class="ml-16 text-sm font-medium text-gray-500 truncate">RAM Usage</p>
-														</dt>
-														<dd class="ml-16 flex items-baseline">
-															<p id="stats-ram-text" class="text-xl font-semibold text-gray-500">0%</p>
-															<div class="absolute bottom-0 inset-x-0 bg-gray-900 px-4 pb-4 sm:px-6">
-																<div class="w-full bg-gray-800 rounded-full">
-																	<div
-																		id="stats-ram-bar"
-																		class="bg-blue-600 text-xs font-medium text-blue-100 text-center h-2 leading-none rounded-full w-0"
-																	></div>
-																</div>
-															</div>
-														</dd>
-													</div>
-													<div class="relative bg-gray-900 pt-5 px-4 pb-12 sm:pt-6 sm:px-6 shadow-sm rounded-lg overflow-hidden">
-														<dt>
-															<div class="absolute rounded-md p-3">
-																<svg
-																	class="h-6 w-6 text-gray-500"
-																	xmlns="http://www.w3.org/2000/svg"
-																	fill="none"
-																	stroke-width="1.5"
-																	viewBox="0 0 24 24"
-																	stroke="currentColor"
-																	aria-hidden="true"
-																>
-																	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
-																	<ellipse cx="12" cy="6" rx="8" ry="3"></ellipse>
-																	<path d="M4 6v6a8 3 0 0 0 16 0v-6" />
-																	<path d="M4 12v6a8 3 0 0 0 16 0v-6" />
-																</svg>
-															</div>
-															<p class="ml-16 text-sm font-medium text-gray-500 truncate">Storage Usage</p>
-														</dt>
-														<dd class="ml-16 flex items-baseline">
-															<p id="stats-storage-text" class="text-xl font-semibold text-gray-500">0%</p>
-															<div class="absolute bottom-0 inset-x-0 bg-gray-900 px-4 pb-4 sm:px-6">
-																<div class="w-full bg-gray-800 rounded-full">
-																	<div
-																		id="stats-storage-bar"
-																		class="bg-blue-600 text-xs font-medium text-blue-100 text-center h-2 leading-none rounded-full w-0"
-																	></div>
-																</div>
-															</div>
-														</dd>
-													</div>
-													<div class="relative bg-gray-900 pt-5 px-4 pb-12 sm:pt-6 sm:px-6 shadow-sm rounded-lg overflow-hidden">
-														<dt>
-															<div class="absolute rounded-md p-3">
-																<svg
-																	class="h-6 w-6 text-gray-500"
-																	xmlns="http://www.w3.org/2000/svg"
-																	fill="none"
-																	stroke-width="1.5"
-																	viewBox="0 0 24 24"
-																	stroke="currentColor"
-																	aria-hidden="true"
-																>
-																	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
-																	<circle cx="12" cy="7" r="4" />
-																	<path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
-																</svg>
-															</div>
-															<p class="ml-16 text-sm font-medium text-gray-500 truncate">Accounts</p>
-														</dt>
-														<dd class="ml-16 flex items-baseline">
-															<p id="stats-accounts-text" class="text-xl font-semibold text-gray-500">0</p>
-															<div class="absolute bottom-0 inset-x-0 bg-gray-900 px-4 pb-4 sm:px-6">
-																<div class="w-full bg-gray-800 rounded-full">
-																	<div
-																		id="stats-accounts-bar"
-																		class="bg-blue-600 text-xs font-medium text-blue-100 text-center h-2 leading-none rounded-full w-0"
-																	></div>
-																</div>
-															</div>
-														</dd>
-													</div>
-													<div class="relative bg-gray-900 pt-5 px-4 pb-12 sm:pt-6 sm:px-6 shadow-sm rounded-lg overflow-hidden">
-														<dt>
-															<div class="absolute rounded-md p-3">
-																<svg
-																	class="h-6 w-6 text-gray-500"
-																	xmlns="http://www.w3.org/2000/svg"
-																	fill="none"
-																	stroke-width="1.5"
-																	viewBox="0 0 24 24"
-																	stroke="currentColor"
-																	aria-hidden="true"
-																>
-																	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
-																	<rect x="5" y="11" width="14" height="10" rx="2" />
-																	<circle cx="12" cy="16" r="1" />
-																	<path d="M8 11v-4a4 4 0 0 1 8 0v4" />
-																</svg>
-															</div>
-															<p class="ml-16 text-sm font-medium text-gray-500 truncate">Passwords</p>
-														</dt>
-														<dd class="ml-16 flex items-baseline">
-															<p id="stats-passwords-text" class="text-xl font-semibold text-gray-500">0 / 0</p>
-															<div class="absolute bottom-0 inset-x-0 bg-gray-900 px-4 pb-4 sm:px-6">
-																<div class="w-full bg-gray-800 rounded-full">
-																	<div
-																		id="stats-passwords-bar"
-																		class="bg-blue-600 text-xs font-medium text-blue-100 text-center h-2 leading-none rounded-full w-0"
-																	></div>
-																</div>
-															</div>
-														</dd>
-													</div>
-													<div class="relative bg-gray-900 pt-5 px-4 pb-12 sm:pt-6 sm:px-6 shadow-sm rounded-lg overflow-hidden">
-														<dt>
-															<div class="absolute rounded-md p-3">
-																<svg
-																	class="h-6 w-6 text-gray-500"
-																	xmlns="http://www.w3.org/2000/svg"
-																	fill="none"
-																	stroke-width="1.5"
-																	viewBox="0 0 24 24"
-																	stroke="currentColor"
-																	aria-hidden="true"
-																>
-																	<path stroke="none" d="M0 0h24v24H0z" fill="none" />
-																	<circle cx="12" cy="9" r="6" />
-																	<polyline points="9 14.2 9 21 12 19 15 21 15 14.2" transform="rotate(-30 12 9)" />
-																	<polyline points="9 14.2 9 21 12 19 15 21 15 14.2" transform="rotate(30 12 9)" />
-																</svg>
-															</div>
-															<p class="ml-16 text-sm font-medium text-gray-500 truncate">Server version</p>
-														</dt>
-														<dd class="ml-16 flex items-baseline">
-															<p id="stats-version-text" class="text-2xl font-semibold text-gray-500">0.0.0</p>
-															<div class="absolute bottom-0 inset-x-0 bg-gray-900 px-4 pb-4 sm:px-6">
-																<div class="w-full bg-gray-800 rounded-full">
-																	<div
-																		id="stats-version-bar"
-																		class="bg-blue-600 text-xs font-medium text-blue-100 text-center h-2 leading-none rounded-full w-0"
-																	></div>
-																</div>
-															</div>
-														</dd>
-													</div>
-												</dl>
-											</div>
-										</div>
-									</div>
-								</div>
+			<section id="stats" class="server-inspector">
+				<div class="server-inspector-inner">
+					<div class="server-inspector-heading">
+						<p class="servers-eyebrow">Server insights</p>
+						<h2>Explore server activity</h2>
+						<p>Look up a Passky Server to see its current usage and account history.</p>
+					</div>
+					<form id="server-inspector-form" class="server-lookup-panel">
+						<label for="server">Server domain</label>
+						<div class="server-lookup-row">
+							<span class="server-protocol">https://</span>
+							<input
+								id="server"
+								name="server"
+								type="text"
+								inputmode="url"
+								spellcheck="false"
+								autocomplete="off"
+								autocapitalize="off"
+								placeholder="eu.passky.org"
+								required
+							/>
+							<button id="server-stats-btn" type="submit">View dashboard</button>
+						</div>
+						<p id="server-stats-feedback" role="status">Enter a domain to load its dashboard.</p>
+					</form>
+					<div id="server-inspector-results" class="server-inspector-results" hidden>
+						<div class="server-results-heading">
+							<div>
+								<p class="servers-eyebrow">Server overview</p>
+								<h3 id="server-dashboard-domain"></h3>
 							</div>
-							<div class="mt-8">
-								<canvas id="serverReportChart"></canvas>
+							<p>Current server data</p>
+						</div>
+						<div class="server-resource-grid">
+							<div class="server-resource-card">
+								<div><span>CPU usage</span><strong id="stats-cpu-text">—</strong></div>
+								<div class="server-resource-track"><span id="stats-cpu-bar"></span></div>
+							</div>
+							<div class="server-resource-card">
+								<div><span>RAM usage</span><strong id="stats-ram-text">—</strong></div>
+								<div class="server-resource-track"><span id="stats-ram-bar"></span></div>
+							</div>
+							<div class="server-resource-card">
+								<div><span>Storage usage</span><strong id="stats-storage-text">—</strong></div>
+								<div class="server-resource-track"><span id="stats-storage-bar"></span></div>
 							</div>
 						</div>
+						<dl class="server-summary-grid">
+							<div>
+								<dt>Accounts</dt>
+								<dd id="stats-accounts-text">—</dd>
+							</div>
+							<div>
+								<dt>Passwords stored</dt>
+								<dd id="stats-passwords-text">—</dd>
+							</div>
+							<div>
+								<dt>Server version</dt>
+								<dd id="stats-version-text">—</dd>
+							</div>
+						</dl>
+						<section id="server-report" class="server-report" aria-labelledby="server-report-title" hidden>
+							<div class="server-report-heading">
+								<div>
+									<p class="servers-eyebrow">History</p>
+									<h3 id="server-report-title">Account activity</h3>
+								</div>
+								<div class="report-metric-switch" role="group" aria-label="Chart metric">
+									<button type="button" data-metric="total" aria-pressed="true">Total accounts</button>
+									<button type="button" data-metric="new" aria-pressed="false">New per day</button>
+								</div>
+							</div>
+							<div class="report-controls">
+								<div class="report-ranges" role="group" aria-label="Time range">
+									<button type="button" data-range="7">7 days</button>
+									<button type="button" data-range="30" aria-pressed="true">30 days</button>
+									<button type="button" data-range="90">90 days</button>
+									<button type="button" data-range="365">1 year</button>
+									<button type="button" data-range="all">All</button>
+								</div>
+								<div class="report-navigation" role="group" aria-label="Navigate chart">
+									<button id="report-prev" type="button">Earlier</button>
+									<button id="report-next" type="button">Later</button>
+									<button id="report-zoom-in" type="button">Zoom in</button>
+									<button id="report-zoom-out" type="button">Zoom out</button>
+									<button id="report-reset" type="button">Reset</button>
+								</div>
+							</div>
+							<div class="report-date-picker">
+								<label for="report-start">From</label>
+								<input id="report-start" type="date" />
+								<label for="report-end">To</label>
+								<input id="report-end" type="date" />
+								<button id="report-apply" type="button">Apply dates</button>
+							</div>
+							<p id="report-summary" class="report-summary" role="status"></p>
+							<div class="report-chart-wrap">
+								<canvas id="serverReportChart" role="img" aria-label="Account activity over time"></canvas>
+								<div id="report-selection" class="report-selection" hidden></div>
+							</div>
+							<p class="report-hint">Drag across the chart to zoom. Hold Shift and drag to pan. Use the buttons on touch screens.</p>
+						</section>
 					</div>
 				</div>
 			</section>
