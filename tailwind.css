@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+/* Tailwind 4 no longer shows the hand cursor on buttons. */
+@layer base {
+	button:not(:disabled),
+	summary {
+		cursor: pointer;
+	}
+}

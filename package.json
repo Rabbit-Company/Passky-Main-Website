@@ -4,6 +4,7 @@
 	"description": "Main website for Passky (password manager)",
 	"main": "index.js",
 	"scripts": {
+		"compare": "bun scripts/compare.ts && bunx prettier --write website/compare.html",
 		"build": "npx @tailwindcss/cli -i ./tailwind.css -o ./website/css/tailwind.min.css --minify"
 	},
 	"repository": {

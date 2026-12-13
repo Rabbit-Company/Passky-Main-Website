@@ -22,6 +22,7 @@ The [Passky Server README](https://github.com/Rabbit-Company/Passky-Server#how-i
 | [Home](https://passky.org)                      | Features of Passky                                                       |
 | [Download](https://passky.org/download)         | Apps, browser extensions and the web vault                               |
 | [Pricing](https://passky.org/pricing)           | Free and premium plans                                                   |
+| [Compare](https://passky.org/compare)           | Passky next to other password managers                                   |
 | [Servers](https://passky.org/servers)           | Status and statistics of the official servers                            |
 | [Configurator](https://passky.org/configurator) | Writes the .env file for a self-hosted Passky Server, all in the browser |
 | [Contact](https://passky.org/contact)           | FAQ and ways to reach us                                                 |
@@ -32,7 +33,8 @@ The site is plain HTML in `website`, styled with Tailwind CSS. After changing cl
 
 ```bash
 bun install
-bun run build   # writes website/css/tailwind.min.css
+bun run build     # writes website/css/tailwind.min.css
+bun run compare   # updates the table of website/compare.html from scripts/comparison.ts in ../Passky-Server
 ```
 
 Open the pages straight from `website`, or serve the folder with any static server, for example `bunx serve website`.

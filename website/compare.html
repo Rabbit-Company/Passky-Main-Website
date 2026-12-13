@@ -1,0 +1,918 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Compare | Passky</title>
+		<meta
+			name="description"
+			content="Passky compared with Bitwarden, Proton Pass, NordPass, Dashlane, 1Password and LastPass by price, free plan, features and sharing."
+		/>
+		<meta name="keywords" content="Passky, passky, Password manager, password manager, open source" />
+		<meta name="author" content="Rabbit Company" />
+		<link rel="shortcut icon" type="image/png" href="images/logo.png" />
+		<link rel="stylesheet" type="text/css" href="css/tailwind.min.css" />
+		<link rel="stylesheet" type="text/css" href="css/index.css" />
+		<link rel="canonical" href="https://passky.org/compare" />
+	</head>
+	<body class="bg-gray-900">
+		<nav class="bg-gray-800">
+			<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="flex items-center justify-between h-16">
+					<div class="flex items-center">
+						<div class="flex-shrink-0">
+							<img class="block h-8 w-auto" src="images/logo.png" alt="Passky" width="32" height="32" />
+						</div>
+						<div class="hidden sm:block sm:ml-6">
+							<div class="flex space-x-4">
+								<a href="index.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Home</a>
+								<a href="download.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Download</a>
+								<a href="pricing.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Pricing</a>
+								<a href="servers.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Servers</a>
+								<a href="donation.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Donation</a>
+								<a href="compare.html" class="bg-gray-900 text-white px-3 py-2 rounded-md text-sm font-medium">Compare</a>
+								<a href="contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+							</div>
+						</div>
+					</div>
+					<div class="hidden md:flex space-x-4 items-center justify-end md:flex-1 lg:w-0">
+						<a
+							href="https://status.passky.org"
+							target="_blank"
+							class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium"
+							>Status</a
+						>
+						<a href="https://vault.passky.org" target="_blank" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium"
+							>Log in</a
+						>
+						<a
+							href="https://vault.passky.org/register"
+							target="_blank"
+							class="bg-indigo-600 text-gray-100 hover:bg-indigo-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium"
+							>Sign up</a
+						>
+					</div>
+					<div class="-mr-2 flex sm:hidden">
+						<button
+							id="main-menu-btn"
+							type="button"
+							class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none"
+							aria-controls="mobile-menu"
+							aria-expanded="false"
+						>
+							<span class="sr-only">Open main menu</span>
+							<svg
+								id="main-menu-icon"
+								class="block h-6 w-6"
+								xmlns="http://www.w3.org/2000/svg"
+								fill="none"
+								viewBox="0 0 24 24"
+								stroke="currentColor"
+								aria-hidden="true"
+							>
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+							</svg>
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="sm:hidden hidden" id="mobile-menu">
+				<div class="px-2 pt-2 pb-3 space-y-1">
+					<a href="index.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+					<a href="download.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Download</a>
+					<a href="pricing.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Pricing</a>
+					<a href="servers.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Servers</a>
+					<a href="donation.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Donation</a>
+					<a href="compare.html" class="bg-gray-900 text-white block px-3 py-2 rounded-md text-base font-medium">Compare</a>
+					<a href="contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+					<a
+						href="https://status.passky.org"
+						target="_blank"
+						class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium"
+						>Status</a
+					>
+					<a
+						href="https://vault.passky.org"
+						target="_blank"
+						class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium"
+						>Log in</a
+					>
+					<a
+						href="https://vault.passky.org/register"
+						target="_blank"
+						class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium"
+						>Sign up</a
+					>
+				</div>
+			</div>
+		</nav>
+
+		<main>
+			<section id="compare">
+				<div class="bg-gray-800">
+					<div class="pt-12 px-4 sm:px-6 lg:px-8 lg:pt-20">
+						<div class="text-center">
+							<h1 class="text-lg leading-6 font-semibold text-gray-300 uppercase tracking-wider">Compare</h1>
+							<p class="mt-2 text-3xl font-extrabold text-white sm:text-4xl lg:text-5xl">How Passky compares</p>
+							<p class="mt-3 max-w-4xl mx-auto text-xl text-gray-300 sm:mt-5 sm:text-2xl">
+								Passky next to six other password managers, including where the others offer more.
+							</p>
+						</div>
+					</div>
+					<div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+						<div class="overflow-x-auto rounded-lg border border-gray-700" tabindex="0" role="region" aria-label="Comparison table">
+							<!-- table -->
+							<table class="min-w-full divide-y divide-gray-700">
+								<caption class="sr-only">
+									Passky compared with Bitwarden, Proton Pass, NordPass, Dashlane, 1Password and LastPass
+								</caption>
+								<thead>
+									<tr>
+										<th scope="col" class="sticky left-0 bg-gray-800 px-4 py-4 text-left"><span class="sr-only">Feature</span></th>
+										<th scope="col" class="px-4 py-4 text-center text-base font-bold text-white bg-indigo-950">Passky</th>
+										<th scope="col" class="px-4 py-4 text-center text-base font-bold text-white">Bitwarden</th>
+										<th scope="col" class="px-4 py-4 text-center text-base font-bold text-white">Proton Pass</th>
+										<th scope="col" class="px-4 py-4 text-center text-base font-bold text-white">NordPass</th>
+										<th scope="col" class="px-4 py-4 text-center text-base font-bold text-white">Dashlane</th>
+										<th scope="col" class="px-4 py-4 text-center text-base font-bold text-white">1Password</th>
+										<th scope="col" class="px-4 py-4 text-center text-base font-bold text-white">LastPass</th>
+									</tr>
+								</thead>
+								<tbody class="divide-y divide-gray-700">
+									<tr class="bg-gray-900">
+										<th scope="rowgroup" colspan="8" class="px-4 py-2 text-left text-sm font-semibold uppercase tracking-wider text-gray-400">
+											<span class="sticky left-4">Price</span>
+										</th>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Premium price</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300 bg-indigo-950">€2.00/mo</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">€1.53/mo</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">€2.99/mo</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">€2.99/mo</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">€3.93/mo</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">€3.65/mo</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">€2.90/mo</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Free plan</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400 bg-indigo-950">100 passwords</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Unlimited</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Unlimited</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">
+											Yes<sup class="ml-0.5"><a href="#note-1" aria-label="Note 1">1</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-red-400">
+											No<sup class="ml-0.5"><a href="#note-2" aria-label="Note 2">2</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-red-400">
+											No<sup class="ml-0.5"><a href="#note-3" aria-label="Note 3">3</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											1 device type<sup class="ml-0.5"><a href="#note-4" aria-label="Note 4">4</a></sup>
+										</td>
+									</tr>
+								</tbody>
+								<tbody class="divide-y divide-gray-700">
+									<tr class="bg-gray-900">
+										<th scope="rowgroup" colspan="8" class="px-4 py-2 text-left text-sm font-semibold uppercase tracking-wider text-gray-400">
+											<span class="sticky left-4">Location</span>
+										</th>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Company based in</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300 bg-indigo-950">Slovenia (EU)</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">
+											USA<sup class="ml-0.5"><a href="#note-5" aria-label="Note 5">5</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">
+											Switzerland<sup class="ml-0.5"><a href="#note-6" aria-label="Note 6">6</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">
+											Lithuania (EU)<sup class="ml-0.5"><a href="#note-7" aria-label="Note 7">7</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">
+											USA and France<sup class="ml-0.5"><a href="#note-8" aria-label="Note 8">8</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">
+											Canada<sup class="ml-0.5"><a href="#note-9" aria-label="Note 9">9</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">
+											USA<sup class="ml-0.5"><a href="#note-10" aria-label="Note 10">10</a></sup>
+										</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Data stored in Europe</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">
+											Yes<sup class="ml-0.5"><a href="#note-11" aria-label="Note 11">11</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">
+											Yes<sup class="ml-0.5"><a href="#note-12" aria-label="Note 12">12</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">
+											Yes<sup class="ml-0.5"><a href="#note-13" aria-label="Note 13">13</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											Business plans<sup class="ml-0.5"><a href="#note-14" aria-label="Note 14">14</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">
+											Yes<sup class="ml-0.5"><a href="#note-15" aria-label="Note 15">15</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">
+											Yes<sup class="ml-0.5"><a href="#note-16" aria-label="Note 16">16</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											Business plans<sup class="ml-0.5"><a href="#note-17" aria-label="Note 17">17</a></sup>
+										</td>
+									</tr>
+								</tbody>
+								<tbody class="divide-y divide-gray-700">
+									<tr class="bg-gray-900">
+										<th scope="rowgroup" colspan="8" class="px-4 py-2 text-left text-sm font-semibold uppercase tracking-wider text-gray-400">
+											<span class="sticky left-4">Openness</span>
+										</th>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Open source</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											Partial<sup class="ml-0.5"><a href="#note-18" aria-label="Note 18">18</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Self-hosting</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											Paid features need a license<sup class="ml-0.5"><a href="#note-19" aria-label="Note 19">19</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+									</tr>
+								</tbody>
+								<tbody class="divide-y divide-gray-700">
+									<tr class="bg-gray-900">
+										<th scope="rowgroup" colspan="8" class="px-4 py-2 text-left text-sm font-semibold uppercase tracking-wider text-gray-400">
+											<span class="sticky left-4">Features</span>
+										</th>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Linux app</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Passkeys</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">SSO reminders</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											Requested<sup class="ml-0.5"><a href="#note-20" aria-label="Note 20">20</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">
+											Yes<sup class="ml-0.5"><a href="#note-21" aria-label="Note 21">21</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-red-400">
+											No<sup class="ml-0.5"><a href="#note-22" aria-label="Note 22">22</a></sup>
+										</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Authenticator codes</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">Premium</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">Premium</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">Premium</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											Business plans<sup class="ml-0.5"><a href="#note-23" aria-label="Note 23">23</a></sup>
+										</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Password health</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											Premium<sup class="ml-0.5"><a href="#note-24" aria-label="Note 24">24</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											Premium<sup class="ml-0.5"><a href="#note-25" aria-label="Note 25">25</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											Premium<sup class="ml-0.5"><a href="#note-26" aria-label="Note 26">26</a></sup>
+										</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Custom fields</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											Premium<sup class="ml-0.5"><a href="#note-27" aria-label="Note 27">27</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Security keys for 2FA</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">
+											See note<sup class="ml-0.5"><a href="#note-28" aria-label="Note 28">28</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">Premium</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">IP-bound sessions</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">
+											Yes<sup class="ml-0.5"><a href="#note-29" aria-label="Note 29">29</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-red-400">
+											No<sup class="ml-0.5"><a href="#note-30" aria-label="Note 30">30</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Device-bound sessions</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">
+											Yes<sup class="ml-0.5"><a href="#note-31" aria-label="Note 31">31</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-red-400">
+											No<sup class="ml-0.5"><a href="#note-30" aria-label="Note 30">30</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">SSH agent</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											Premium<sup class="ml-0.5"><a href="#note-32" aria-label="Note 32">32</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Post-quantum SSH keys</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">
+											Yes<sup class="ml-0.5"><a href="#note-33" aria-label="Note 33">33</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-red-400">
+											No<sup class="ml-0.5"><a href="#note-34" aria-label="Note 34">34</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-red-400">
+											No<sup class="ml-0.5"><a href="#note-35" aria-label="Note 35">35</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">PGP key generation</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">
+											Yes<sup class="ml-0.5"><a href="#note-36" aria-label="Note 36">36</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Not found</td>
+									</tr>
+								</tbody>
+								<tbody class="divide-y divide-gray-700">
+									<tr class="bg-gray-900">
+										<th scope="rowgroup" colspan="8" class="px-4 py-2 text-left text-sm font-semibold uppercase tracking-wider text-gray-400">
+											<span class="sticky left-4">Encryption</span>
+										</th>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Vault encryption</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">
+											XChaCha20-Poly1305<sup class="ml-0.5"><a href="#note-37" aria-label="Note 37">37</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											AES-256<sup class="ml-0.5"><a href="#note-38" aria-label="Note 38">38</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">AES-256-GCM</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">XChaCha20</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">AES-256</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">AES-256-GCM</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">AES-256</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Key derivation</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">
+											Argon2id<sup class="ml-0.5"><a href="#note-39" aria-label="Note 39">39</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">PBKDF2 or Argon2id</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">bcrypt</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Argon2id</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Argon2d</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											PBKDF2<sup class="ml-0.5"><a href="#note-40" aria-label="Note 40">40</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">PBKDF2</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Vault tamper detection</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">
+											Yes<sup class="ml-0.5"><a href="#note-41" aria-label="Note 41">41</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">
+											See note<sup class="ml-0.5"><a href="#note-42" aria-label="Note 42">42</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">
+											See note<sup class="ml-0.5"><a href="#note-42" aria-label="Note 42">42</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">
+											See note<sup class="ml-0.5"><a href="#note-42" aria-label="Note 42">42</a></sup>
+										</td>
+									</tr>
+								</tbody>
+								<tbody class="divide-y divide-gray-700">
+									<tr class="bg-gray-900">
+										<th scope="rowgroup" colspan="8" class="px-4 py-2 text-left text-sm font-semibold uppercase tracking-wider text-gray-400">
+											<span class="sticky left-4">Sharing</span>
+										</th>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Password sharing</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400">Yes</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Sharing on free plan</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">Yes</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											1 person<sup class="ml-0.5"><a href="#note-43" aria-label="Note 43">43</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											2 people<sup class="ml-0.5"><a href="#note-44" aria-label="Note 44">44</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-red-400">
+											No<sup class="ml-0.5"><a href="#note-45" aria-label="Note 45">45</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">No free plan</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">No free plan</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">One-to-one</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Sharing encryption</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">
+											X25519 + ML-KEM-768<sup class="ml-0.5"><a href="#note-46" aria-label="Note 46">46</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">RSA-2048</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">Curve25519</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">X25519</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">RSA-2048</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">RSA-2048</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">RSA-2048</td>
+									</tr>
+									<tr>
+										<th scope="row" class="sticky left-0 bg-gray-800 px-4 py-4 text-left text-sm font-semibold text-white">Contact verification</th>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-green-400 bg-indigo-950">Code or QR</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-yellow-400">
+											Organizations<sup class="ml-0.5"><a href="#note-47" aria-label="Note 47">47</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">
+											Unverified<sup class="ml-0.5"><a href="#note-48" aria-label="Note 48">48</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">
+											See note<sup class="ml-0.5"><a href="#note-42" aria-label="Note 42">42</a></sup>
+										</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">Unverified</td>
+										<td class="px-4 py-4 text-center text-sm font-semibold text-gray-300">
+											See note<sup class="ml-0.5"><a href="#note-42" aria-label="Note 42">42</a></sup>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+							<!-- /table -->
+						</div>
+						<div class="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
+							<div class="rounded-lg border border-gray-700 bg-gray-900 p-6">
+								<h2 class="text-lg font-semibold text-white">Where Passky stands out</h2>
+								<p class="mt-2 text-base text-gray-400">
+									Every feature is free, including authenticator codes, password health and sharing. Passky is open source, you can run the server yourself, and
+									shared folders are protected with post-quantum encryption.
+								</p>
+							</div>
+							<div class="rounded-lg border border-gray-700 bg-gray-900 p-6">
+								<h2 class="text-lg font-semibold text-white">Where others offer more</h2>
+								<p class="mt-2 text-base text-gray-400">
+									The free plan on our servers holds 100 passwords, while Bitwarden and Proton Pass have no limit. Bitwarden Premium also costs less than Passky
+									Premium.
+								</p>
+							</div>
+						</div>
+						<div class="mt-12 text-sm text-gray-400">
+							<!-- footnotes -->
+							<p class="mb-2">
+								Personal plans, price per month with yearly billing, without first-year discounts, in EUR as listed for EU visitors. Bitwarden bills only in
+								USD, so its $1.65 is converted at the ECB rate of 4 December 2026.
+							</p>
+							<p class="mb-2">
+								Made by Passky from public information of each company, checked in December 2026. Products and prices change, so please check the website of the
+								company before you decide.
+							</p>
+							<p class="mb-2">
+								Not found means that we found no mention of the feature in the public documentation of the company. Unverified means that we could not confirm
+								whether the feature exists.
+							</p>
+							<p class="mb-2">
+								Other product names are trademarks of their owners, who are not affiliated with Passky and did not take part in this comparison.
+							</p>
+							<h2 class="mt-6 text-lg font-semibold text-white">Notes and sources</h2>
+							<ol class="mt-4 list-decimal space-y-1 pl-6">
+								<li id="note-1">
+									NordPass's
+									<a
+										class="text-blue-400"
+										href="https://support.nordpass.com/hc/en-us/articles/360006700458-Premium-vs-Free-version-of-NordPass"
+										target="_blank"
+										>support page</a
+									>
+									describes one active session at a time on the free plan, while its
+									<a class="text-blue-400" href="https://nordpass.com/plans/" target="_blank">pricing page</a> lists access on multiple devices.
+								</li>
+								<li id="note-2">
+									Dashlane <a class="text-blue-400" href="https://www.dashlane.com/blog/dashlane-free-ending" target="_blank">ended its free plan</a> on 16
+									September 2025.
+								</li>
+								<li id="note-3">
+									1Password offers <a class="text-blue-400" href="https://1password.com/pricing/personal" target="_blank">a free trial</a> instead of a free
+									plan.
+								</li>
+								<li id="note-4">
+									LastPass Free works on
+									<a class="text-blue-400" href="https://www.lastpass.com/pricing/lastpass-premium-vs-free" target="_blank">one device type</a>, computers or
+									mobile devices.
+								</li>
+								<li id="note-5">
+									Bitwarden Inc. is <a class="text-blue-400" href="https://bitwarden.com/terms/" target="_blank">incorporated in Delaware</a>, USA.
+								</li>
+								<li id="note-6">Proton AG is <a class="text-blue-400" href="https://proton.me/legal/terms" target="_blank">a Swiss company</a> in Geneva.</li>
+								<li id="note-7">
+									NordPass is made by Nord Security, whose
+									<a class="text-blue-400" href="https://investlithuania.com/success-stories/nord-security/" target="_blank"
+										>global headquarters are in Lithuania</a
+									>. Its <a class="text-blue-400" href="https://business.nordsec.com/legal/terms-of-service/nordpass" target="_blank">business terms</a> name
+									Nord Security Inc. in the USA.
+								</li>
+								<li id="note-8">
+									Dashlane provides its service through
+									<a class="text-blue-400" href="https://www.dashlane.com/terms" target="_blank"
+										>Dashlane USA, Inc. in New York and Dashlane SAS, a French company</a
+									>.
+								</li>
+								<li id="note-9">
+									1Password is <a class="text-blue-400" href="https://1password.com/legal/privacy" target="_blank">a Canadian company</a> with headquarters in
+									Toronto.
+								</li>
+								<li id="note-10">
+									LastPass is operated by
+									<a class="text-blue-400" href="https://www.lastpass.com/legal-center/terms-of-service/personal" target="_blank">LastPass US LP</a>.
+								</li>
+								<li id="note-11">You choose the server in the European Union or in the United States when you create your account, or run your own.</li>
+								<li id="note-12">
+									Bitwarden offers
+									<a class="text-blue-400" href="https://bitwarden.com/help/server-geographies/" target="_blank"
+										>storage in the European Union or the United States</a
+									>.
+								</li>
+								<li id="note-13">
+									Proton Pass stores data on servers
+									<a class="text-blue-400" href="https://proton.me/pass/privacy-policy" target="_blank">only in Switzerland, Germany or Norway</a>.
+								</li>
+								<li id="note-14">
+									NordPass lets
+									<a
+										class="text-blue-400"
+										href="https://support.nordpass.com/hc/en-us/articles/18335505191441-Multiple-data-centers-for-NordPass-business-FAQs"
+										target="_blank"
+										>business customers choose a data center</a
+									>
+									in the EU or the USA. We found no such choice for personal plans.
+								</li>
+								<li id="note-15">
+									Dashlane stores encrypted data
+									<a class="text-blue-400" href="https://support.dashlane.com/hc/en-us/articles/360012686840-Security-at-Dashlane" target="_blank"
+										>in its EU region by default</a
+									>.
+								</li>
+								<li id="note-16">
+									Accounts on 1Password.eu are
+									<a class="text-blue-400" href="https://support.1password.com/regions/" target="_blank">stored in the European Union</a>.
+								</li>
+								<li id="note-17">
+									LastPass says that
+									<a class="text-blue-400" href="https://support.lastpass.com/help/if-i-have-linked-my-personal-account-where-is-my-data-stored" target="_blank"
+										>personal accounts are stored in the United States</a
+									>, while business customers can ask for storage in Europe.
+								</li>
+								<li id="note-18">
+									Dashlane publishes the source of its <a class="text-blue-400" href="https://github.com/Dashlane" target="_blank">mobile apps</a> under a
+									non-commercial licence.
+								</li>
+								<li id="note-19">
+									Some features of a self-hosted Bitwarden server need
+									<a class="text-blue-400" href="https://bitwarden.com/help/licensing-on-premise/" target="_blank">a license file</a> from a paid plan.
+								</li>
+								<li id="note-20">
+									Bitwarden's
+									<a class="text-blue-400" href="https://community.bitwarden.com/t/social-third-party-login/13064?page=3" target="_blank"
+										>social login feature request</a
+									>
+									was still active in November 2026.
+								</li>
+								<li id="note-21">
+									1Password
+									<a class="text-blue-400" href="https://support.1password.com/sign-in-with-provider/" target="_blank"
+										>saves which provider you use to sign in to a website</a
+									>.
+								</li>
+								<li id="note-22">
+									<a
+										class="text-blue-400"
+										href="https://community.lastpass.com/discussion/1309/so-many-apps-today-use-alternate-methods-for-logging-in-lastpass-needs-to-be-able-to-store-that-info-too"
+										target="_blank"
+										>LastPass Support</a
+									>
+									says it does not store login details for accounts that use providers such as Google, Microsoft or Apple.
+								</li>
+								<li id="note-23">
+									LastPass offers codes for saved logins
+									<a
+										class="text-blue-400"
+										href="https://support.lastpass.com/s/document-item?language=en_US&amp;bundleId=lastpass&amp;topicId=LastPass/about_totps_for_your_password_items.html"
+										target="_blank"
+										>on its Teams and Business plans</a
+									>.
+								</li>
+								<li id="note-24">
+									Bitwarden's <a class="text-blue-400" href="https://bitwarden.com/help/reports/" target="_blank">vault health reports</a> need Premium. On the
+									free plan, the browser extension
+									<a class="text-blue-400" href="https://bitwarden.com/help/browser-extension-vault-health-reports/" target="_blank"
+										>shows how many passwords are weak or reused</a
+									>.
+								</li>
+								<li id="note-25">
+									NordPass Premium has
+									<a class="text-blue-400" href="https://support.nordpass.com/hc/en-us/articles/360012506958-Password-Health" target="_blank">Password Health</a
+									>. We could not confirm whether the free plan includes it.
+								</li>
+								<li id="note-26">
+									LastPass
+									<a
+										class="text-blue-400"
+										href="https://support.lastpass.com/s/document-item?language=en_US&amp;bundleId=lastpass&amp;topicId=LastPass%2Fsecurity-bulletin-recommended-actions-free-premium-families.html&amp;_LANG=enus"
+										target="_blank"
+										>offers its Security Dashboard</a
+									>
+									to Premium and Families subscribers.
+								</li>
+								<li id="note-27">
+									Proton Pass includes custom fields for logins
+									<a class="text-blue-400" href="https://proton.me/support/pass-custom-field" target="_blank">in its paid plans</a>.
+								</li>
+								<li id="note-28">
+									Dashlane supports security keys for
+									<a
+										class="text-blue-400"
+										href="https://support.dashlane.com/hc/en-us/articles/26705672883602-Passwordless-login-with-a-security-key"
+										target="_blank"
+										>passwordless login</a
+									>. We found no statement about using them as a second factor.
+								</li>
+								<li id="note-29">New Passky sessions work only from the IP address that was used to sign in.</li>
+								<li id="note-30">
+									Bitwarden's public
+									<a
+										class="text-blue-400"
+										href="https://github.com/bitwarden/server/blob/main/src/SharedWeb/Utilities/ServiceCollectionExtensions.cs"
+										target="_blank"
+										>token validation code</a
+									>
+									contains no check of the sign-in IP address or of a device key.
+								</li>
+								<li id="note-31">
+									Passky apps agree on a session key with X448 + ML-KEM-1024 and prove every request with HMAC-SHA-512, so a copied token is refused. Malware
+									that copies the whole saved session from a device is not stopped.
+								</li>
+								<li id="note-32">
+									Proton Pass includes <a class="text-blue-400" href="https://proton.me/support/ssh-agent" target="_blank">its SSH agent</a> in the paid plans.
+								</li>
+								<li id="note-33">ML-DSA-44 + Ed25519.</li>
+								<li id="note-34">
+									Bitwarden supports <a class="text-blue-400" href="https://bitwarden.com/help/about-ssh/" target="_blank">Ed25519 and RSA keys</a>.
+								</li>
+								<li id="note-35">
+									1Password supports <a class="text-blue-400" href="https://www.1password.dev/ssh/manage-keys" target="_blank">Ed25519 and RSA keys</a>.
+								</li>
+								<li id="note-36">Including post-quantum ML-DSA-87 + Ed448 keys (OpenPGP v6, RFC 9580).</li>
+								<li id="note-37">
+									XChaCha20-Poly1305 can encrypt a practically unlimited number of messages with random nonces and needs no special hardware to resist timing
+									attacks, according to the
+									<a class="text-blue-400" href="https://doc.libsodium.org/secret-key_cryptography/aead" target="_blank">libsodium documentation</a>. AES-256 is
+									a secure standard too, and yellow only means that it does not have both of these properties.
+								</li>
+								<li id="note-38">Bitwarden accounts created from November 2026 use a newer encryption scheme.</li>
+								<li id="note-39">
+									Green marks Argon2, a
+									<a class="text-blue-400" href="https://www.rfc-editor.org/rfc/rfc9106.html" target="_blank">memory-hard function</a> that makes guessing
+									passwords on special hardware more expensive.
+									<a class="text-blue-400" href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" target="_blank">OWASP</a>
+									recommends Argon2id first, and accepts bcrypt and PBKDF2 with strong settings.
+								</li>
+								<li id="note-40">
+									1Password adds a random 128-bit
+									<a class="text-blue-400" href="https://agilebits.github.io/security-design/deepKeys.html" target="_blank">Secret Key</a> to the master
+									password.
+								</li>
+								<li id="note-41">
+									Passky keeps an encrypted index of every item on the server, and each device remembers the newest revision it saw, so a server that hides,
+									adds, changes or rolls back items is noticed.
+								</li>
+								<li id="note-42">
+									A <a class="text-blue-400" href="https://eprint.iacr.org/2026/058" target="_blank">2026 study by ETH Zurich and USI</a> examined how
+									Bitwarden, Dashlane and LastPass behave with a malicious server. The companies have responded, and Bitwarden says it addressed all reported
+									issues, so please read the current statements of
+									<a
+										class="text-blue-400"
+										href="https://bitwarden.com/blog/security-through-transparency-eth-zurich-audits-bitwarden-cryptography/"
+										target="_blank"
+										>Bitwarden</a
+									>, <a class="text-blue-400" href="https://www.dashlane.com/blog/zero-knowledge-malicious-server" target="_blank">Dashlane</a> and
+									<a
+										class="text-blue-400"
+										href="https://blog.lastpass.com/posts/details-on-hardening-in-response-to-eth-zurich-reported-security-issues"
+										target="_blank"
+										>LastPass</a
+									>.
+								</li>
+								<li id="note-43">
+									Bitwarden's <a class="text-blue-400" href="https://bitwarden.com/help/about-organizations/" target="_blank">free organization</a> has two
+									members, you and one other person.
+								</li>
+								<li id="note-44">
+									<a class="text-blue-400" href="https://proton.me/pass/pricing" target="_blank">Proton Pass Free</a> shares vaults with up to 2 people.
+								</li>
+								<li id="note-45">
+									NordPass offers
+									<a
+										class="text-blue-400"
+										href="https://support.nordpass.com/hc/en-us/articles/40567221760529-How-to-share-NordPass-items-on-desktop-devices"
+										target="_blank"
+										>sharing of items</a
+									>
+									to Premium and Business users.
+								</li>
+								<li id="note-46">
+									Green marks protection against future quantum computers, which
+									<a class="text-blue-400" href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank">ML-KEM</a> is made for. RSA-2048 and X25519 are
+									secure against the computers of today.
+								</li>
+								<li id="note-47">
+									Bitwarden shows <a class="text-blue-400" href="https://bitwarden.com/help/fingerprint-phrase/" target="_blank">fingerprint phrases</a> that
+									can be compared when people are added to an organization.
+								</li>
+								<li id="note-48">
+									Proton describes automatic key checks in its
+									<a class="text-blue-400" href="https://proton.me/files/proton_keytransparency_whitepaper.pdf" target="_blank">Key Transparency paper</a>. We
+									could not confirm how Proton Pass uses them today.
+								</li>
+							</ol>
+							<!-- /footnotes -->
+							<p class="mt-4">Is something wrong or out of date? <a class="text-blue-400" href="contact.html">Tell us</a> and we will correct it.</p>
+						</div>
+						<div class="mt-12 text-center">
+							<a
+								href="download.html"
+								class="inline-flex px-5 py-3 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
+								>Download Passky</a
+							>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="bg-gray-900">
+			<div class="max-w-7xl mx-auto py-12 px-4 overflow-hidden sm:px-6 lg:px-8">
+				<nav class="-mx-5 -my-2 flex flex-wrap justify-center" aria-label="Footer">
+					<div class="px-5 py-2">
+						<a href="TermsOfService" class="text-base text-gray-300 hover:text-gray-500"> Terms of Service </a>
+					</div>
+					<div class="px-5 py-2">
+						<a href="PrivacyPolicy" class="text-base text-gray-300 hover:text-gray-500"> Privacy Policy </a>
+					</div>
+					<div class="px-5 py-2">
+						<a href="CookiePolicy" class="text-base text-gray-300 hover:text-gray-500"> Cookie Policy </a>
+					</div>
+					<div class="px-5 py-2">
+						<a href="DataProcessingAddendum" class="text-base text-gray-300 hover:text-gray-500"> Data Processing Addendum </a>
+					</div>
+				</nav>
+				<div class="mt-8 flex justify-center space-x-6">
+					<a href="https://discord.rabbit-company.com" target="_blank" class="text-gray-400 hover:text-gray-500">
+						<span class="sr-only">Discord</span>
+						<svg
+							class="h-6 w-6"
+							stroke="currentColor"
+							viewBox="0 0 24 24"
+							stroke-width="1.5"
+							fill="none"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<path stroke="none" d="M0 0h24v24H0z" fill="none" />
+							<circle cx="9" cy="12" r="1" />
+							<circle cx="15" cy="12" r="1" />
+							<path d="M7.5 7.5c3.5 -1 5.5 -1 9 0" />
+							<path d="M7 16.5c3.5 1 6.5 1 10 0" />
+							<path d="M15.5 17c0 1 1.5 3 2 3c1.5 0 2.833 -1.667 3.5 -3c.667 -1.667 .5 -5.833 -1.5 -11.5c-1.457 -1.015 -3 -1.34 -4.5 -1.5l-1 2.5" />
+							<path
+								d="M8.5 17c0 1 -1.356 3 -1.832 3c-1.429 0 -2.698 -1.667 -3.333 -3c-.635 -1.667 -.476 -5.833 1.428 -11.5c1.388 -1.015 2.782 -1.34 4.237 -1.5l1 2.5"
+							/>
+						</svg>
+					</a>
+					<a href="https://github.com/Rabbit-Company" target="_blank" class="text-gray-400 hover:text-gray-500">
+						<span class="sr-only">GitHub</span>
+						<svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								fill-rule="evenodd"
+								d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+								clip-rule="evenodd"
+							/>
+						</svg>
+					</a>
+					<a href="https://twitter.com/RabbitCompany66" target="_blank" class="text-gray-400 hover:text-gray-500">
+						<span class="sr-only">Twitter</span>
+						<svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+							<path
+								d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"
+							/>
+						</svg>
+					</a>
+				</div>
+				<p class="mt-8 text-center text-base text-gray-400">
+					&copy; 2026 <a class="text-blue-400" target="_blank" href="https://rabbit-company.com">Rabbit Company</a>, All rights reserved.
+				</p>
+			</div>
+		</footer>
+		<script src="js/default.js"></script>
+		<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "e00e10fc7e884244a2e287b72d487c29"}'></script>
+	</body>
+</html>
