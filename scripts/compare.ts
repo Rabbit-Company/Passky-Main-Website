@@ -16,6 +16,22 @@ import {
 } from "../../Passky-Server/scripts/comparison.ts";
 
 const groups: typeof comparisonGroups = comparisonGroups.map(([title, rows]) => [title, rows.map(([label, cells]) => [label, [...cells]])]);
+const price = groups.find(([title]) => title === "Price")?.[1];
+const premiumIndex = price?.findIndex(([label]) => label === "Premium price") ?? -1;
+if (!price || premiumIndex === -1) throw new Error("Comparison premium price row is missing");
+price.splice(premiumIndex + 1, 0, ["Premium purchase", [["One-year key", "good"], ...managers.slice(1).map(() => ["Subscription", "bad"] as Cell)]]);
+price.splice(premiumIndex + 2, 0, [
+	"Monero payments",
+	[
+		["Yes", "good"],
+		["Not found", "plain"],
+		["No", "bad"],
+		["Unverified", "plain"],
+		["Not found", "plain"],
+		["Not found", "plain"],
+		["Not found", "plain"],
+	],
+]);
 const openness = groups.find(([title]) => title === "Openness")?.[1];
 const sourceRow = openness?.find(([label]) => label === "Open source");
 const hostingRow = openness?.find(([label]) => label === "Self-hosting");
@@ -43,16 +59,24 @@ const additionalNotes = [
 	"1Password [describes its product as proprietary](https://1password.com/files/legal/agilebits-dpa-012026.pdf). Its open-source SDKs and dependencies do not make the password manager open source.",
 	"LastPass [restricts access to the source code of its service](https://www.lastpass.com/legal-center/terms-of-service/personal) and separately [lists third-party open-source components](https://www.lastpass.com/legal-center/open-source-disclosure).",
 	"Proton [says Proton Pass is not designed to be self-hosted](https://proton.me/pass/alternatives/bitwarden-alternative).",
-	"No vendor-supported vault server deployment is offered by these products. NordPass calls itself a [cloud-based service](https://nordpass.com/business-partnerships/). Dashlane [hosts its servers on AWS](https://support.dashlane.com/hc/en-us/articles/360012686840-Security-at-Dashlane); its [self-hosted SSO connector](https://support.dashlane.com/hc/en-us/articles/360015973719-Use-self-hosted-SSO-and-SCIM-to-integrate-Dashlane-with-your-IdP) is not a vault server. 1Password's [self-hosted SCIM bridge](https://support.1password.com/provisioning-security/) connects to 1Password's service. LastPass [describes itself as cloud-based](https://www.lastpass.com/password-manager).",
+	"No vendor-supported vault server deployment is offered by these products. NordPass calls itself a [cloud-based service](https://nordpass.com/business-partnerships/). Dashlane [hosts its servers on AWS](https://support.dashlane.com/hc/en-us/articles/360012686840-Security-at-Dashlane). Its [self-hosted SSO connector](https://support.dashlane.com/hc/en-us/articles/360015973719-Use-self-hosted-SSO-and-SCIM-to-integrate-Dashlane-with-your-IdP) is not a vault server. 1Password's [self-hosted SCIM bridge](https://support.1password.com/provisioning-security/) connects to 1Password's service. LastPass [describes itself as cloud-based](https://www.lastpass.com/password-manager).",
 	"Dashlane [says Linux users can use its browser extension and web app](https://support.dashlane.com/hc/en-us/articles/115005432325-Dashlane-in-your-browser), but it does not offer a standalone Linux app.",
 	"LastPass [lists browser extensions for Linux](https://lastpass.com/misc_download2.php) and a [Linux installer](https://lastpass.com/lplinux.php), while its standalone desktop app is listed for Windows and macOS.",
 	"Dashlane [documents storing an SSH key in a note, then loading it into the system SSH agent with its CLI](https://cli.dashlane.com/personal/vault). This requires a manual command rather than a built-in SSH agent.",
 	"[Proton Mail can generate and export PGP keys](https://proton.me/support/pgp-key-management). This is a Proton Mail feature, not a documented Proton Pass vault feature.",
 	"A [1Password employee confirmed that native PGP key support was a feature request](https://www.1password.community/1password-at-home-31/storing-pgp-keys-21265) and acknowledged the request again in October 2026.",
 	"NordPass [confirmed that it does not provide an integrated SSH agent](https://www.trustpilot.com/review/nordpass.com?page=2) in its August 2026 reply to a customer.",
+	"Passky [Premium](TermsOfService.html) is a one-year license key from redemption and does not renew automatically. An unused key can be given to another person. Redemption links it to that person's account. Keys are valid only on the Europe or America server they were bought for.",
+	"Standard personal Premium purchases are subscriptions: [Bitwarden](https://bitwarden.com/help/premium-renewal/), [Proton Pass](https://proton.me/support/manage-subscription), [NordPass](https://support.nordpass.com/hc/en-us/articles/360002450037-How-to-cancel-my-subscription), [Dashlane](https://support.dashlane.com/hc/en-us/articles/202699341-Manage-subscription-and-billing-for-Dashlane-personal-plans), [1Password](https://support.1password.com/manage-subscription/) and [LastPass](https://www.lastpass.com/legal-center/terms-of-service/personal). Other purchase options may exist.",
+	"Passky accepts Monero for Premium keys. [Monero's payment guide](https://www.getmonero.org/resources/user-guides/make-payment.html) explains that blockchain observers cannot see the sender address, recipient address or amount. The store still keeps purchase details, as described in [Passky's privacy policy](PrivacyPolicy.html).",
+	"[Proton says it does not support Monero payments](https://proton.me/support/pay-with-bitcoin).",
+	"[NordPass lists cryptocurrency payments](https://support.nordpass.com/hc/en-us/articles/360002449077-What-payment-methods-do-you-accept) but does not name which coins it accepts. We could not verify Monero availability.",
+	"We found no Monero option in the published payment information for [Bitwarden](https://bitwarden.com/help/payment-methods/), [Dashlane](https://support.dashlane.com/hc/en-us/articles/202699341-Manage-subscription-and-billing-for-Dashlane-personal-plans), [1Password](https://support.1password.com/manage-subscription/) or [LastPass](https://www.lastpass.com/pricing). This does not rule out other payment methods at checkout.",
 ];
 const notes = [...comparisonNotes, ...additionalNotes];
 const noteOffsets: Record<string, Record<number, number>> = {
+	"Premium purchase": { 0: 12, 1: 13, 2: 13, 3: 13, 4: 13, 5: 13, 6: 13 },
+	"Monero payments": { 0: 14, 1: 17, 2: 15, 3: 16, 4: 17, 5: 17, 6: 17 },
 	"Open-source app": { 3: 1, 5: 2, 6: 3 },
 	"Self-hosting": { 2: 4, 3: 5, 4: 5, 5: 5, 6: 5 },
 	"Standalone Linux app": { 4: 6, 6: 7 },
@@ -64,7 +88,8 @@ const extraNote = (label: string, index: number): number => {
 	return offset ? comparisonNotes.length + offset : 0;
 };
 const legend = [
-	...comparisonLegend.slice(0, 2),
+	"Personal plans, monthly equivalent with annual payment, without first-year discounts, in EUR as listed for EU visitors. Passky's €2.00/mo is a €24 one-year key paid once. Bitwarden bills only in USD, so its $1.65 is converted at the ECB rate of 4 December 2026.",
+	comparisonLegend[1],
 	"Open-source app refers to the password manager itself, not third-party libraries or SDKs. Self-hosting means running the vault server, not an SSO or provisioning connector.",
 	...comparisonLegend.slice(2),
 ];
