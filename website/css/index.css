@@ -157,28 +157,28 @@ input[type="number"] {
 	color: #c7d2fe;
 }
 
-.download-linux-options {
+.download-alt-options {
 	position: relative;
 	z-index: 1;
 	margin-top: 0.5rem;
 	font-size: 0.875rem;
 }
 
-.download-linux-options summary {
+.download-alt-options summary {
 	width: fit-content;
 	color: #c7d2fe;
 	font-weight: 600;
 	cursor: pointer;
 }
 
-.download-linux-options > div {
+.download-alt-options > div {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
 	margin-top: 0.75rem;
 }
 
-.download-linux-options a {
+.download-alt-options a {
 	border: 1px solid #4b5563;
 	border-radius: 0.5rem;
 	padding: 0.375rem 0.625rem;
@@ -186,8 +186,8 @@ input[type="number"] {
 	text-decoration: none;
 }
 
-.download-linux-options a:hover,
-.download-linux-options a:focus-visible {
+.download-alt-options a:hover,
+.download-alt-options a:focus-visible {
 	border-color: #818cf8;
 	color: #fff;
 }
