@@ -1,19 +1,81 @@
 <!doctype html>
-<html>
+<html lang="en">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Passky</title>
+		<title>Passky | Free and Open Source Password Manager</title>
 		<meta
 			name="description"
-			content="Passky keeps your passwords, passkeys and keys in one vault that is encrypted on your device. Simple, open source and free."
+			content="Passky is a free, open source password manager. It keeps your passwords, passkeys and SSH keys in one vault that is encrypted on your device."
 		/>
 		<meta name="keywords" content="Passky, passky, Password manager, password manager, open source" />
 		<meta name="author" content="Rabbit Company" />
 		<link rel="shortcut icon" type="image/png" href="images/logo.png" />
 		<link rel="stylesheet" type="text/css" href="css/tailwind.min.css" />
 		<link rel="stylesheet" type="text/css" href="css/index.css" />
-		<link rel="canonical" href="https://passky.org" />
+		<link rel="canonical" href="https://passky.org/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Passky" />
+		<meta property="og:locale" content="en_US" />
+		<meta property="og:title" content="Passky | Free and Open Source Password Manager" />
+		<meta
+			property="og:description"
+			content="Passky is a free, open source password manager. It keeps your passwords, passkeys and SSH keys in one vault that is encrypted on your device."
+		/>
+		<meta property="og:url" content="https://passky.org/" />
+		<meta property="og:image" content="https://passky.org/images/og.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="The Passky vault with a list of saved logins" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:site" content="@RabbitCompany66" />
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@graph": [
+					{
+						"@type": "Organization",
+						"@id": "https://passky.org/#organization",
+						"name": "Passky",
+						"url": "https://passky.org/",
+						"logo": "https://passky.org/images/logo.png",
+						"email": "info@passky.org",
+						"sameAs": ["https://github.com/Rabbit-Company", "https://twitter.com/RabbitCompany66"]
+					},
+					{
+						"@type": "WebSite",
+						"@id": "https://passky.org/#website",
+						"name": "Passky",
+						"url": "https://passky.org/",
+						"inLanguage": "en",
+						"publisher": {
+							"@id": "https://passky.org/#organization"
+						}
+					},
+					{
+						"@type": "SoftwareApplication",
+						"@id": "https://passky.org/#software",
+						"name": "Passky",
+						"description": "Passky is a free, open source password manager. It keeps your passwords, passkeys and SSH keys in one vault that is encrypted on your device.",
+						"url": "https://passky.org/",
+						"downloadUrl": "https://passky.org/download",
+						"image": "https://passky.org/images/og.png",
+						"applicationCategory": "SecurityApplication",
+						"operatingSystem": "Windows, macOS, Linux, Android",
+						"license": "https://spdx.org/licenses/EUPL-1.2.html",
+						"isAccessibleForFree": true,
+						"offers": {
+							"@type": "Offer",
+							"price": "0",
+							"priceCurrency": "EUR"
+						},
+						"publisher": {
+							"@id": "https://passky.org/#organization"
+						}
+					}
+				]
+			}
+		</script>
 	</head>
 	<body class="bg-gray-800">
 		<nav class="bg-gray-800">
@@ -25,13 +87,13 @@
 						</div>
 						<div class="hidden sm:block sm:ml-6">
 							<div class="flex space-x-4">
-								<a href="index.html" class="bg-gray-900 text-white px-3 py-2 rounded-md text-sm font-medium">Home</a>
-								<a href="download.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Download</a>
-								<a href="pricing.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Pricing</a>
-								<a href="servers.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Servers</a>
-								<a href="donation.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Donation</a>
-								<a href="compare.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Compare</a>
-								<a href="contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Contact</a>
+								<a href="/" class="bg-gray-900 text-white px-3 py-2 rounded-md text-sm font-medium">Home</a>
+								<a href="download" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Download</a>
+								<a href="pricing" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Pricing</a>
+								<a href="servers" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Servers</a>
+								<a href="donation" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Donation</a>
+								<a href="compare" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Compare</a>
+								<a href="contact" class="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium">Contact</a>
 							</div>
 						</div>
 					</div>
@@ -79,13 +141,13 @@
 
 			<div class="sm:hidden hidden" id="mobile-menu">
 				<div class="px-2 pt-2 pb-3 space-y-1">
-					<a href="index.html" class="bg-gray-900 text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
-					<a href="download.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Download</a>
-					<a href="pricing.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Pricing</a>
-					<a href="servers.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Servers</a>
-					<a href="donation.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Donation</a>
-					<a href="compare.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Compare</a>
-					<a href="contact.html" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+					<a href="/" class="bg-gray-900 text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+					<a href="download" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Download</a>
+					<a href="pricing" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Pricing</a>
+					<a href="servers" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Servers</a>
+					<a href="donation" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Donation</a>
+					<a href="compare" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Compare</a>
+					<a href="contact" class="text-gray-300 hover:bg-gray-700 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
 					<a
 						href="https://status.passky.org"
 						target="_blank"
@@ -139,7 +201,7 @@
 									</p>
 									<div class="mt-8 flex flex-wrap gap-4 sm:justify-center lg:justify-start">
 										<a
-											href="download.html"
+											href="download"
 											class="inline-flex px-5 py-3 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
 											>Download</a
 										>
@@ -189,7 +251,7 @@
 								</p>
 								<div class="mt-6">
 									<a
-										href="download.html"
+										href="download"
 										class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
 										>Get started</a
 									>
@@ -235,7 +297,7 @@
 								</p>
 								<div class="mt-6">
 									<a
-										href="download.html"
+										href="download"
 										class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
 										>Get started</a
 									>
@@ -279,7 +341,7 @@
 								</p>
 								<div class="mt-6">
 									<a
-										href="download.html"
+										href="download"
 										class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
 										>Get started</a
 									>
@@ -324,7 +386,7 @@
 								</p>
 								<div class="mt-6">
 									<a
-										href="download.html"
+										href="download"
 										class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
 										>Get started</a
 									>
@@ -363,7 +425,7 @@
 								</p>
 								<div class="mt-6">
 									<a
-										href="download.html"
+										href="download"
 										class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
 										>Get started</a
 									>
@@ -405,7 +467,7 @@
 								</p>
 								<div class="mt-6">
 									<a
-										href="download.html"
+										href="download"
 										class="inline-flex px-4 py-2 border border-transparent text-base font-medium rounded-md shadow-xs text-white bg-indigo-600 hover:bg-indigo-700"
 										>Get started</a
 									>
@@ -636,7 +698,7 @@
 							</div>
 						</div>
 						<div class="mt-12 text-center">
-							<a href="compare.html" class="inline-flex px-5 py-3 border border-gray-600 text-base font-medium rounded-md text-gray-200 hover:bg-gray-700"
+							<a href="compare" class="inline-flex px-5 py-3 border border-gray-600 text-base font-medium rounded-md text-gray-200 hover:bg-gray-700"
 								>Compare with other password managers</a
 							>
 						</div>
@@ -660,6 +722,7 @@
 					<div class="px-5 py-2">
 						<a href="DataProcessingAddendum" class="text-base text-gray-300 hover:text-gray-500"> Data Processing Addendum </a>
 					</div>
+					<div class="px-5 py-2"><a href="DeleteAccount" class="text-base text-gray-300 hover:text-gray-500"> Delete Account </a></div>
 				</nav>
 				<div class="mt-8 flex justify-center space-x-6">
 					<a href="https://discord.rabbit-company.com" target="_blank" class="text-gray-400 hover:text-gray-500">

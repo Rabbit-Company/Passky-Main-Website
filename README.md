@@ -37,7 +37,7 @@ bun run build     # writes website/css/tailwind.min.css
 bun run compare   # updates the table of website/compare.html from scripts/comparison.ts in ../Passky-Server
 ```
 
-Open the pages straight from `website`, or serve the folder with any static server, for example `bunx serve website`.
+Links between pages have no `.html` ending, the same as on passky.org, so serve the folder with a static server that supports clean URLs, for example `bunx serve website`.
 
 The screenshots in `website/images/app` come from [Passky Client](https://github.com/Rabbit-Company/Passky-Client): `bun run screenshots` there makes new ones.
 
